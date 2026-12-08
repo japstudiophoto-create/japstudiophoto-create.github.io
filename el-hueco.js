@@ -36,10 +36,10 @@
   photoImages.forEach((img) => {
     img.addEventListener('load', () => markLoaded(img), { once: true });
     img.addEventListener('error', () => markMissing(img), { once: true });
-    if (img.complete) {
-      if (img.naturalWidth > 0) markLoaded(img);
-      else markMissing(img);
-    }
+    // A lazy image may still have complete=true before the browser starts its request.
+    // Only classify it as loaded here; real failures are handled by the error event.
+    if (img.complete && img.naturalWidth > 0) markLoaded(img);
+    else if (img.complete && img.naturalWidth === 0 && img.loading !== 'lazy' && img.currentSrc) markMissing(img);
   });
 
   // Revelado de las escenas al entrar en la zona central de la pantalla.
