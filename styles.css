@@ -67,3 +67,30 @@
 .about-image{aspect-ratio:950 / 960;}
 .about-portrait{width:100%;height:100%;object-fit:contain;object-position:center center;}
 .about-image--unavailable .about-portrait{visibility:hidden;}
+
+
+/* RETRATO SOBRE MI — marco ajustado a la proporción real 950 × 960 px.
+   Evita la caja excesivamente alta; conserva el retrato completo sin recorte. */
+.about-layout{align-items:start;}
+.about-image{
+  width:100%;
+  height:auto;
+  min-height:0;
+  max-height:none;
+  aspect-ratio:950 / 960;
+  align-self:start;
+  overflow:hidden;
+}
+.about-portrait{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  object-position:center center;
+}
+@media(max-width:900px){
+  .about-image{height:auto;min-height:0;max-height:none;aspect-ratio:950 / 960;}
+}
+@media(max-width:650px){
+  .about-image{width:100%;height:auto;min-height:0;max-height:none;aspect-ratio:950 / 960;}
+}
