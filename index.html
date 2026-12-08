@@ -10,7 +10,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:image" content="portada-el-hueco-hq.jpg" />
   <title>JAP Studio — José Ángel Pereira</title>
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="./styles.css?v=20261208c" />
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
@@ -31,7 +31,10 @@
 
   <main>
     <section class="hero" id="inicio" aria-label="Portada">
-      <div class="hero-image" role="img" aria-label="Juan comparte alimento con dos corderos en el interior de El Gargantón"></div>
+      <picture class="hero-picture" aria-label="Portada de El Hueco">
+        <source media="(max-width: 650px)" srcset="./portada-el-hueco-mobile-hq.jpg" />
+        <img class="hero-image" src="./portada-el-hueco-hq.jpg" data-fallback="./assets/portada-el-hueco.jpg" alt="Juan comparte alimento con dos corderos en el interior de El Gargantón" fetchpriority="high" decoding="async" />
+      </picture>
       <div class="hero-shade"></div>
       <div class="hero-meta"><span>FOTOGRAFÍA · GRANADA, ESPAÑA</span><span>EST. JAP STUDIO</span></div>
       <div class="hero-title-wrap">
@@ -39,7 +42,7 @@
         <h1 class="hero-title reveal"><span>EL</span><em>HUECO</em></h1>
         <div class="hero-bottom reveal">
           <p data-es="Una mirada a la vida cotidiana, la memoria y los vínculos que permanecen." data-en="A look at everyday life, memory and the bonds that remain.">Una mirada a la vida cotidiana, la memoria y los vínculos que permanecen.</p>
-          <a class="circle-link" href="el-hueco.html" aria-label="Descubrir El Hueco"><span>↘</span></a>
+          <a class="circle-link" href="./el-hueco.html" aria-label="Descubrir El Hueco"><span>↘</span></a>
         </div>
       </div>
       <div class="hero-index">01 <span>—</span> 04</div>
@@ -57,7 +60,7 @@
     <section class="feature-project" id="el-hueco">
       <div class="feature-photo photo-placeholder photo-el-hueco" role="img" aria-label="Escena cotidiana de Juan con los corderos en El Gargantón"></div>
       <div class="feature-caption"><span>01 — PROYECTO PERSONAL</span><span>JAÉN, ESPAÑA · 2026</span></div>
-      <div class="feature-title"><p class="eyebrow">MEMORIA · VIDA COTIDIANA · TERRITORIO</p><h2>El Hueco</h2><p data-es="Un relato íntimo construido desde los gestos cotidianos, los objetos y la memoria afectiva de un lugar." data-en="An intimate story built from everyday gestures, objects and the emotional memory of a place.">Un relato íntimo construido desde los gestos cotidianos, los objetos y la memoria afectiva de un lugar.</p><a class="text-link" href="el-hueco.html"><span data-es="DESCUBRIR EL PROYECTO" data-en="DISCOVER THE PROJECT">DESCUBRIR EL PROYECTO</span><b>↗</b></a></div>
+      <div class="feature-title"><p class="eyebrow">MEMORIA · VIDA COTIDIANA · TERRITORIO</p><h2>El Hueco</h2><p data-es="Un relato íntimo construido desde los gestos cotidianos, los objetos y la memoria afectiva de un lugar." data-en="An intimate story built from everyday gestures, objects and the emotional memory of a place.">Un relato íntimo construido desde los gestos cotidianos, los objetos y la memoria afectiva de un lugar.</p><a class="text-link" href="./el-hueco.html"><span data-es="DESCUBRIR EL PROYECTO" data-en="DISCOVER THE PROJECT">DESCUBRIR EL PROYECTO</span><b>↗</b></a></div>
     </section>
 
     <section class="project-strip section-pad">
@@ -86,6 +89,6 @@
   </main>
 
   <footer class="site-footer"><a class="wordmark footer-mark" href="#inicio"><span>JAP</span><i>STUDIO</i></a><div class="footer-middle"><span>JOSÉ ÁNGEL PEREIRA</span><span>GRANADA, ESPAÑA</span></div><div class="footer-right"><a href="https://www.instagram.com/joseangelpereirafotografia/" target="_blank" rel="noreferrer">INSTAGRAM ↗</a><span>© <span id="year"></span> JAP STUDIO</span></div></footer>
-  <script src="script.js"></script>
+  <script src="./script.js?v=20261208c"></script>
 </body>
 </html>
