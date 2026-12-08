@@ -16,67 +16,61 @@
   <link rel="stylesheet" href="./styles.css?v=dualidad-card-fix-20261208-2" />
   <!-- Estilos aislados de ENCARGOS: no alteran las demás secciones. -->
   <style id="encargos-only-styles">
-    #encargos { position:relative; isolation:isolate; }
+    /* Esta sección usa una paleta clara y texto oscuro para mejorar la lectura. */
+    #encargos { position:relative; isolation:isolate; background:#eeeae2; color:#24211d; }
+    #encargos .section-kicker { color:#716a61; border-color:#c9c1b6; }
+    #encargos .section-kicker span, #encargos .eyebrow { color:#78685f; }
     #encargos .encargos-intro { display:grid; grid-template-columns:1fr minmax(260px,.62fr); gap:clamp(28px,6vw,90px); align-items:end; margin:clamp(30px,5vw,70px) 0 42px; }
-    #encargos .encargos-intro .display-title { margin:0; }
-    #encargos .encargos-lead { max-width:440px; margin:0; font:400 clamp(18px,2vw,24px)/1.5 'Playfair Display',Georgia,serif; color:rgba(245,243,238,.8); }
-    #encargos .encargos-grid { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:clamp(14px,2vw,24px); align-items:start; }
-    #encargos .encargo-card { grid-column:span 4; min-width:0; display:flex; flex-direction:column; color:inherit; text-decoration:none; border:1px solid rgba(245,243,238,.16); background:rgba(255,255,255,.018); transition:border-color .35s ease, background .35s ease, transform .35s ease; }
-    #encargos .encargo-card:nth-child(1), #encargos .encargo-card:nth-child(5) { grid-column:span 5; }
-    #encargos .encargo-card:nth-child(2), #encargos .encargo-card:nth-child(6) { grid-column:span 4; }
-    #encargos .encargo-card:nth-child(3), #encargos .encargo-card:nth-child(7) { grid-column:span 3; }
-    #encargos .encargo-card:nth-child(4) { grid-column:span 4; }
-    #encargos .encargo-card:hover, #encargos .encargo-card:focus-visible { border-color:rgba(203,143,122,.8); background:rgba(255,255,255,.045); transform:translateY(-4px); outline:none; }
-    #encargos .encargo-photo { position:relative; display:block; width:100%; aspect-ratio:4/3; overflow:hidden; background:#282724; }
-    #encargos .encargo-photo img { display:block; width:100%; height:100%; object-fit:cover; object-position:center; transition:transform .9s cubic-bezier(.2,.7,.2,1), filter .7s ease; filter:saturate(.78) contrast(1.03); }
-    #encargos .encargo-card:hover .encargo-photo img, #encargos .encargo-card:focus-visible .encargo-photo img { transform:scale(1.045); filter:saturate(.95) contrast(1.05); }
-    #encargos .encargo-photo-fallback { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:space-between; padding:16px; background:radial-gradient(ellipse at 70% 20%,rgba(190,137,116,.22),transparent 46%),linear-gradient(145deg,#34332e,#171715 75%); color:rgba(245,243,238,.72); }
-    #encargos .encargo-photo-fallback strong { font:italic clamp(25px,3vw,42px)/1 'Playfair Display',Georgia,serif; font-weight:500; max-width:80%; }
-    #encargos .encargo-photo-fallback small { font:9px/1.5 'DM Mono',monospace; letter-spacing:.14em; text-transform:uppercase; color:rgba(245,243,238,.58); }
-    #encargos .encargo-photo.is-loaded .encargo-photo-fallback { display:none; }
-    #encargos .encargo-photo img { opacity:0; }
-    #encargos .encargo-photo.is-loaded img { opacity:1; }
-    #encargos .encargo-body { display:flex; flex:1; flex-direction:column; padding:20px clamp(16px,2vw,25px) 22px; }
-    #encargos .encargo-meta { display:flex; justify-content:space-between; gap:12px; font:9px/1.4 'DM Mono',monospace; letter-spacing:.12em; color:rgba(245,243,238,.55); text-transform:uppercase; }
-    #encargos .encargo-body h3 { margin:18px 0 9px; font:500 clamp(25px,3vw,38px)/1.02 'Playfair Display',Georgia,serif; letter-spacing:-.035em; }
-    #encargos .encargo-body p { margin:0 0 22px; max-width:440px; color:rgba(245,243,238,.68); font:400 14px/1.65 'DM Sans',Arial,sans-serif; }
-    #encargos .encargo-cta { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:auto; padding-top:14px; border-top:1px solid rgba(245,243,238,.18); font:9px/1.4 'DM Mono',monospace; letter-spacing:.13em; text-transform:uppercase; color:#d5a08c; }
-    #encargos .encargos-process { margin-top:clamp(70px,10vw,130px); padding-top:28px; border-top:1px solid rgba(245,243,238,.22); }
+    #encargos .encargos-intro .display-title { margin:0; color:#24211d; }
+    #encargos .encargos-intro .display-title i { color:#986b59; }
+    #encargos .encargos-lead { max-width:440px; margin:0; font:400 clamp(18px,2vw,24px)/1.5 'Playfair Display',Georgia,serif; color:#514b44; }
+    #encargos .encargos-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; align-items:stretch; }
+    #encargos .encargo-card { min-width:0; min-height:210px; display:flex; flex-direction:column; justify-content:space-between; padding:clamp(22px,3vw,34px); color:#24211d; text-decoration:none; border:1px solid #c9c1b6; background:#f7f5ef; transition:border-color .3s ease, background .3s ease, transform .3s ease, box-shadow .3s ease; }
+    #encargos .encargo-card:hover, #encargos .encargo-card:focus-visible { border-color:#986b59; background:#fffdf8; transform:translateY(-3px); box-shadow:0 12px 30px rgba(48,39,31,.08); outline:2px solid transparent; }
+    #encargos .encargo-meta { display:flex; justify-content:space-between; gap:12px; color:#777067; font:10px/1.5 'DM Mono',monospace; letter-spacing:.13em; text-transform:uppercase; }
+    #encargos .encargo-body { display:block; padding-top:32px; }
+    #encargos .encargo-body h3 { margin:0 0 10px; color:#24211d; font:500 clamp(27px,3vw,39px)/1.05 'Playfair Display',Georgia,serif; letter-spacing:-.03em; }
+    #encargos .encargo-body p { margin:0; max-width:520px; color:#5e5850; font:400 14px/1.7 'DM Sans',Arial,sans-serif; }
+    #encargos .encargo-cta { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:25px; padding-top:15px; border-top:1px solid #d5cec3; color:#875943; font:10px/1.4 'DM Mono',monospace; letter-spacing:.14em; text-transform:uppercase; }
+    #encargos .encargo-cta b { font-size:17px; font-weight:400; transition:transform .3s ease; }
+    #encargos .encargo-card:hover .encargo-cta b { transform:translate(3px,-3px); }
+    #encargos .encargos-process { margin-top:clamp(70px,10vw,130px); padding-top:28px; border-top:1px solid #c9c1b6; }
+    #encargos .encargos-process .section-kicker { color:#716a61; }
     #encargos .encargos-process-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:22px; margin-top:34px; }
-    #encargos .process-step { padding:18px 0; border-top:1px solid rgba(245,243,238,.22); }
-    #encargos .process-step span { display:block; margin-bottom:22px; font:10px 'DM Mono',monospace; color:#d5a08c; }
-    #encargos .process-step h3 { margin:0 0 9px; font:500 25px/1.1 'Playfair Display',Georgia,serif; }
-    #encargos .process-step p { max-width:260px; margin:0; color:rgba(245,243,238,.63); font:13px/1.65 'DM Sans',Arial,sans-serif; }
-    #encargos .encargos-delivery { display:grid; grid-template-columns:1fr 1fr; gap:30px; align-items:center; margin-top:clamp(55px,8vw,95px); padding:clamp(24px,4vw,48px); border:1px solid rgba(245,243,238,.2); background:rgba(255,255,255,.025); }
-    #encargos .encargos-delivery h3 { margin:10px 0 12px; font:500 clamp(27px,3.8vw,44px)/1.05 'Playfair Display',Georgia,serif; }
-    #encargos .encargos-delivery p { margin:0; max-width:520px; color:rgba(245,243,238,.68); font:14px/1.7 'DM Sans',Arial,sans-serif; }
+    #encargos .process-step { padding:18px 0; border-top:1px solid #c9c1b6; }
+    #encargos .process-step span { display:block; margin-bottom:22px; color:#986b59; font:10px 'DM Mono',monospace; }
+    #encargos .process-step h3 { margin:0 0 9px; color:#24211d; font:500 25px/1.1 'Playfair Display',Georgia,serif; }
+    #encargos .process-step p { max-width:260px; margin:0; color:#5e5850; font:13px/1.7 'DM Sans',Arial,sans-serif; }
+    #encargos .encargos-delivery { display:grid; grid-template-columns:1fr 1fr; gap:30px; align-items:center; margin-top:clamp(55px,8vw,95px); padding:clamp(24px,4vw,48px); border:1px solid #c9c1b6; background:#e5e0d7; }
+    #encargos .encargos-delivery h3 { margin:10px 0 12px; color:#24211d; font:500 clamp(27px,3.8vw,44px)/1.05 'Playfair Display',Georgia,serif; }
+    #encargos .encargos-delivery p { margin:0; max-width:520px; color:#5e5850; font:14px/1.7 'DM Sans',Arial,sans-serif; }
     #encargos .encargos-faq { margin-top:clamp(65px,9vw,110px); display:grid; grid-template-columns:.75fr 1.25fr; gap:clamp(25px,6vw,80px); }
-    #encargos .encargos-faq h3 { margin:10px 0 0; font:500 clamp(30px,4vw,48px)/1.04 'Playfair Display',Georgia,serif; }
-    #encargos .faq-list { border-top:1px solid rgba(245,243,238,.22); }
-    #encargos .faq-list details { border-bottom:1px solid rgba(245,243,238,.22); padding:17px 0; }
-    #encargos .faq-list summary { cursor:pointer; list-style:none; display:flex; justify-content:space-between; gap:20px; font:500 15px/1.5 'DM Sans',Arial,sans-serif; }
+    #encargos .encargos-faq h3 { margin:10px 0 0; color:#24211d; font:500 clamp(30px,4vw,48px)/1.04 'Playfair Display',Georgia,serif; }
+    #encargos .faq-list { border-top:1px solid #c9c1b6; }
+    #encargos .faq-list details { border-bottom:1px solid #c9c1b6; padding:17px 0; }
+    #encargos .faq-list summary { cursor:pointer; list-style:none; display:flex; justify-content:space-between; gap:20px; color:#24211d; font:500 15px/1.5 'DM Sans',Arial,sans-serif; }
     #encargos .faq-list summary::-webkit-details-marker { display:none; }
-    #encargos .faq-list summary::after { content:'+'; color:#d5a08c; font:18px 'DM Mono',monospace; }
+    #encargos .faq-list summary::after { content:'+'; color:#986b59; font:18px 'DM Mono',monospace; }
     #encargos .faq-list details[open] summary::after { content:'−'; }
-    #encargos .faq-list details p { max-width:660px; margin:12px 30px 2px 0; color:rgba(245,243,238,.65); font:13px/1.7 'DM Sans',Arial,sans-serif; }
-    #encargos .encargos-form-wrap { margin-top:clamp(70px,10vw,125px); padding:clamp(24px,5vw,58px); background:#e9e5dc; color:#191917; }
+    #encargos .faq-list details p { max-width:660px; margin:12px 30px 2px 0; color:#5e5850; font:13px/1.7 'DM Sans',Arial,sans-serif; }
+    #encargos .encargos-form-wrap { margin-top:clamp(70px,10vw,125px); padding:clamp(24px,5vw,58px); background:#ded8cd; color:#24211d; }
     #encargos .encargos-form-head { display:flex; justify-content:space-between; gap:24px; align-items:end; margin-bottom:35px; }
-    #encargos .encargos-form-head h3 { margin:8px 0 0; font:500 clamp(32px,5vw,58px)/.98 'Playfair Display',Georgia,serif; letter-spacing:-.045em; }
-    #encargos .encargos-form-head p { max-width:300px; margin:0; color:#66635d; font:12px/1.6 'DM Sans',Arial,sans-serif; }
+    #encargos .encargos-form-head h3 { margin:8px 0 0; color:#24211d; font:500 clamp(32px,5vw,58px)/.98 'Playfair Display',Georgia,serif; letter-spacing:-.045em; }
+    #encargos .encargos-form-head p { max-width:300px; margin:0; color:#5e5850; font:12px/1.6 'DM Sans',Arial,sans-serif; }
     #encargos .encargos-form { display:grid; grid-template-columns:1fr 1fr; gap:18px 24px; }
     #encargos .encargos-field { display:flex; flex-direction:column; gap:7px; }
     #encargos .encargos-field.full { grid-column:1/-1; }
-    #encargos .encargos-field label { font:9px 'DM Mono',monospace; letter-spacing:.13em; text-transform:uppercase; color:#6b675f; }
-    #encargos .encargos-field input, #encargos .encargos-field select, #encargos .encargos-field textarea { width:100%; border:0; border-bottom:1px solid #aaa49a; border-radius:0; padding:11px 2px; background:transparent; color:#191917; font:14px 'DM Sans',Arial,sans-serif; outline-offset:3px; }
-    #encargos .encargos-field textarea { min-height:95px; resize:vertical; border:1px solid #aaa49a; padding:12px; }
-    #encargos .encargos-field input:focus, #encargos .encargos-field select:focus, #encargos .encargos-field textarea:focus { outline:2px solid #9b6453; }
-    #encargos .encargos-submit { display:inline-flex; justify-content:space-between; align-items:center; gap:28px; width:min(100%,360px); margin-top:25px; padding:17px 18px; border:1px solid #191917; background:#191917; color:#f4f1ea; text-align:left; font:9px 'DM Mono',monospace; letter-spacing:.13em; cursor:pointer; }
-    #encargos .encargos-submit:hover { background:#9b6453; border-color:#9b6453; }
-    #encargos .encargos-form-note { margin:13px 0 0; color:#68645d; font:11px/1.55 'DM Sans',Arial,sans-serif; }
+    #encargos .encargos-field label { font:9px 'DM Mono',monospace; letter-spacing:.13em; text-transform:uppercase; color:#625b52; }
+    #encargos .encargos-field input, #encargos .encargos-field select, #encargos .encargos-field textarea { width:100%; border:0; border-bottom:1px solid #a9a094; border-radius:0; padding:11px 2px; background:transparent; color:#24211d; font:14px 'DM Sans',Arial,sans-serif; outline-offset:3px; }
+    #encargos .encargos-field textarea { min-height:95px; resize:vertical; border:1px solid #a9a094; padding:12px; }
+    #encargos .encargos-field input::placeholder, #encargos .encargos-field textarea::placeholder { color:#81796f; opacity:1; }
+    #encargos .encargos-field input:focus, #encargos .encargos-field select:focus, #encargos .encargos-field textarea:focus { outline:2px solid #986b59; }
+    #encargos .encargos-submit { display:inline-flex; justify-content:space-between; align-items:center; gap:28px; width:min(100%,360px); margin-top:25px; padding:17px 18px; border:1px solid #24211d; background:#24211d; color:#f7f5ef; text-align:left; font:9px 'DM Mono',monospace; letter-spacing:.13em; cursor:pointer; }
+    #encargos .encargos-submit:hover { background:#875943; border-color:#875943; }
+    #encargos .encargos-form-note { margin:13px 0 0; color:#5e5850; font:11px/1.55 'DM Sans',Arial,sans-serif; }
     #encargos .encargos-form-status { min-height:20px; margin:10px 0 0; color:#5f3d32; font:12px/1.5 'DM Sans',Arial,sans-serif; }
-    @media(max-width:900px) { #encargos .encargo-card, #encargos .encargo-card:nth-child(n) { grid-column:span 6; } #encargos .encargos-process-grid { grid-template-columns:repeat(2,1fr); } }
-    @media(max-width:620px) { #encargos .encargos-intro, #encargos .encargos-faq, #encargos .encargos-delivery { grid-template-columns:1fr; } #encargos .encargo-card, #encargos .encargo-card:nth-child(n) { grid-column:1/-1; } #encargos .encargos-process-grid { grid-template-columns:1fr 1fr; gap:15px; } #encargos .encargos-form-head { display:block; } #encargos .encargos-form-head p { margin-top:15px; } #encargos .encargos-form { grid-template-columns:1fr; } #encargos .encargos-field.full { grid-column:auto; } }
-    @media(prefers-reduced-motion:reduce) { #encargos .encargo-card, #encargos .encargo-photo img { transition:none !important; } }
+    @media(max-width:900px) { #encargos .encargos-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } #encargos .encargos-process-grid { grid-template-columns:repeat(2,1fr); } }
+    @media(max-width:620px) { #encargos .encargos-intro, #encargos .encargos-faq, #encargos .encargos-delivery { grid-template-columns:1fr; } #encargos .encargos-grid { grid-template-columns:1fr; } #encargos .encargo-card { min-height:190px; } #encargos .encargos-process-grid { grid-template-columns:1fr 1fr; gap:15px; } #encargos .encargos-form-head { display:block; } #encargos .encargos-form-head p { margin-top:15px; } #encargos .encargos-form { grid-template-columns:1fr; } #encargos .encargos-field.full { grid-column:auto; } }
   </style>
 </head>
 <body class="home-page is-entering">
@@ -174,33 +168,33 @@
       </div>
 
       <div class="encargos-grid" aria-label="Servicios fotográficos">
-        <a class="encargo-card" href="#encargos-presupuesto" data-encargo="Comuniones" aria-label="Solicitar presupuesto para fotografía de comunión">
-          <span class="encargo-photo" data-photo-slot="comuniones"><img src="./assets/encargos/comuniones.jpg" alt="Fotografía de comunión" loading="lazy" decoding="async"><span class="encargo-photo-fallback"><small>JAP STUDIO · COMUNIONES</small><strong>Un día<br>para recordar.</strong><small>FOTOGRAFÍA DE COMUNIÓN</small></span></span>
-          <span class="encargo-body"><span class="encargo-meta"><span>01 / CELEBRACIONES</span><span>GRANADA</span></span><h3>Fotografía de comunión</h3><p>Un reportaje cuidado y natural, con atención a los pequeños gestos, la personalidad y los momentos que hacen único el día.</p><span class="encargo-cta"><span>CONSULTAR ESTE SERVICIO</span><b>↗</b></span></span>
+        <a class="encargo-card" href="./galeria-encargos.html?tipo=comuniones" aria-label="Ver galería de fotografía de comunión">
+          <span class="encargo-meta"><span>01 / CELEBRACIONES</span><span>GRANADA</span></span>
+          <span class="encargo-body"><h3>Fotografía de comunión</h3><p>Un reportaje cuidado y natural, con atención a los pequeños gestos, la personalidad y los momentos que hacen único el día.</p><span class="encargo-cta"><span>VER GALERÍA</span><b>↗</b></span></span>
         </a>
-        <a class="encargo-card" href="#encargos-presupuesto" data-encargo="Retrato individual y artístico" aria-label="Solicitar presupuesto para retrato individual y artístico">
-          <span class="encargo-photo" data-photo-slot="retrato"><img src="./assets/encargos/retrato.jpg" alt="Retrato fotográfico individual" loading="lazy" decoding="async"><span class="encargo-photo-fallback"><small>JAP STUDIO · RETRATO</small><strong>Una mirada<br>propia.</strong><small>RETRATO INDIVIDUAL Y ARTÍSTICO</small></span></span>
-          <span class="encargo-body"><span class="encargo-meta"><span>02 / PERSONAS</span><span>RETRATO</span></span><h3>Retrato individual y artístico</h3><p>Sesiones personales que buscan una imagen con carácter, trabajando la luz, la presencia y la expresión de cada persona.</p><span class="encargo-cta"><span>CONSULTAR ESTE SERVICIO</span><b>↗</b></span></span>
+        <a class="encargo-card" href="./galeria-encargos.html?tipo=retrato" aria-label="Ver galería de retrato individual y artístico">
+          <span class="encargo-meta"><span>02 / PERSONAS</span><span>RETRATO</span></span>
+          <span class="encargo-body"><h3>Retrato individual y artístico</h3><p>Sesiones personales que buscan una imagen con carácter, trabajando la luz, la presencia y la expresión de cada persona.</p><span class="encargo-cta"><span>VER GALERÍA</span><b>↗</b></span></span>
         </a>
-        <a class="encargo-card" href="#encargos-presupuesto" data-encargo="Fotografía familiar" aria-label="Solicitar presupuesto para fotografía familiar">
-          <span class="encargo-photo" data-photo-slot="familias"><img src="./assets/encargos/familias.jpg" alt="Fotografía de familia" loading="lazy" decoding="async"><span class="encargo-photo-fallback"><small>JAP STUDIO · FAMILIAS</small><strong>Lo que<br>nos une.</strong><small>FOTOGRAFÍA FAMILIAR</small></span></span>
-          <span class="encargo-body"><span class="encargo-meta"><span>03 / VÍNCULOS</span><span>FAMILIA</span></span><h3>Fotografía familiar</h3><p>Imágenes espontáneas y cercanas que recogen la relación entre quienes comparten una historia, sin forzar los momentos.</p><span class="encargo-cta"><span>CONSULTAR ESTE SERVICIO</span><b>↗</b></span></span>
+        <a class="encargo-card" href="./galeria-encargos.html?tipo=familias" aria-label="Ver galería de fotografía familiar">
+          <span class="encargo-meta"><span>03 / VÍNCULOS</span><span>FAMILIA</span></span>
+          <span class="encargo-body"><h3>Fotografía familiar</h3><p>Imágenes espontáneas y cercanas que recogen la relación entre quienes comparten una historia, sin forzar los momentos.</p><span class="encargo-cta"><span>VER GALERÍA</span><b>↗</b></span></span>
         </a>
-        <a class="encargo-card" href="#encargos-presupuesto" data-encargo="Parejas" aria-label="Solicitar presupuesto para fotografía de pareja">
-          <span class="encargo-photo" data-photo-slot="parejas"><img src="./assets/encargos/parejas.jpg" alt="Fotografía de pareja" loading="lazy" decoding="async"><span class="encargo-photo-fallback"><small>JAP STUDIO · PAREJAS</small><strong>Dos formas<br>de mirarse.</strong><small>FOTOGRAFÍA DE PAREJA</small></span></span>
-          <span class="encargo-body"><span class="encargo-meta"><span>04 / RELACIONES</span><span>PAREJAS</span></span><h3>Parejas</h3><p>Sesiones que ponen el foco en la complicidad, la cercanía y la manera particular de relacionarse de cada pareja.</p><span class="encargo-cta"><span>CONSULTAR ESTE SERVICIO</span><b>↗</b></span></span>
+        <a class="encargo-card" href="./galeria-encargos.html?tipo=parejas" aria-label="Ver galería de fotografía de pareja">
+          <span class="encargo-meta"><span>04 / RELACIONES</span><span>PAREJAS</span></span>
+          <span class="encargo-body"><h3>Parejas</h3><p>Sesiones que ponen el foco en la complicidad, la cercanía y la manera particular de relacionarse de cada pareja.</p><span class="encargo-cta"><span>VER GALERÍA</span><b>↗</b></span></span>
         </a>
-        <a class="encargo-card" href="#encargos-presupuesto" data-encargo="Moda y editorial" aria-label="Solicitar presupuesto para fotografía de moda y editorial">
-          <span class="encargo-photo" data-photo-slot="moda-editorial"><img src="./assets/encargos/moda-editorial.jpg" alt="Fotografía de moda y editorial" loading="lazy" decoding="async"><span class="encargo-photo-fallback"><small>JAP STUDIO · EDITORIAL</small><strong>Imagen,<br>estilo y actitud.</strong><small>MODA Y EDITORIAL</small></span></span>
-          <span class="encargo-body"><span class="encargo-meta"><span>05 / IMAGEN</span><span>MODA</span></span><h3>Moda y editorial</h3><p>Propuestas visuales construidas desde el concepto, la dirección de la imagen, la localización y la relación entre cuerpo y espacio.</p><span class="encargo-cta"><span>CONSULTAR ESTE SERVICIO</span><b>↗</b></span></span>
+        <a class="encargo-card" href="./galeria-encargos.html?tipo=moda-editorial" aria-label="Ver galería de fotografía de moda y editorial">
+          <span class="encargo-meta"><span>05 / IMAGEN</span><span>MODA</span></span>
+          <span class="encargo-body"><h3>Moda y editorial</h3><p>Propuestas visuales construidas desde el concepto, la dirección de la imagen, la localización y la relación entre cuerpo y espacio.</p><span class="encargo-cta"><span>VER GALERÍA</span><b>↗</b></span></span>
         </a>
-        <a class="encargo-card" href="#encargos-presupuesto" data-encargo="Marcas y empresas" aria-label="Solicitar presupuesto para fotografía de marcas y empresas">
-          <span class="encargo-photo" data-photo-slot="marcas-empresas"><img src="./assets/encargos/marcas-empresas.jpg" alt="Fotografía para marcas y empresas" loading="lazy" decoding="async"><span class="encargo-photo-fallback"><small>JAP STUDIO · MARCAS</small><strong>Una identidad<br>visual propia.</strong><small>EMPRESAS Y MARCAS</small></span></span>
-          <span class="encargo-body"><span class="encargo-meta"><span>06 / COMERCIAL</span><span>MARCAS</span></span><h3>Marcas y empresas</h3><p>Fotografía para comunicar productos, espacios y equipos con coherencia visual, personalidad y atención al detalle.</p><span class="encargo-cta"><span>CONSULTAR ESTE SERVICIO</span><b>↗</b></span></span>
+        <a class="encargo-card" href="./galeria-encargos.html?tipo=marcas-empresas" aria-label="Ver galería de fotografía para marcas y empresas">
+          <span class="encargo-meta"><span>06 / COMERCIAL</span><span>MARCAS</span></span>
+          <span class="encargo-body"><h3>Marcas y empresas</h3><p>Fotografía para comunicar productos, espacios y equipos con coherencia visual, personalidad y atención al detalle.</p><span class="encargo-cta"><span>VER GALERÍA</span><b>↗</b></span></span>
         </a>
-        <a class="encargo-card" href="#encargos-presupuesto" data-encargo="Eventos y celebraciones" aria-label="Solicitar presupuesto para eventos y celebraciones">
-          <span class="encargo-photo" data-photo-slot="eventos"><img src="./assets/encargos/eventos.jpg" alt="Fotografía de eventos y celebraciones" loading="lazy" decoding="async"><span class="encargo-photo-fallback"><small>JAP STUDIO · EVENTOS</small><strong>Lo que sucede,<br>sin repetirse.</strong><small>EVENTOS Y CELEBRACIONES</small></span></span>
-          <span class="encargo-body"><span class="encargo-meta"><span>07 / HISTORIAS</span><span>EVENTOS</span></span><h3>Eventos y celebraciones</h3><p>Un registro atento a lo que ocurre, las personas y los detalles, con una mirada documental y discreta.</p><span class="encargo-cta"><span>CONSULTAR ESTE SERVICIO</span><b>↗</b></span></span>
+        <a class="encargo-card" href="./galeria-encargos.html?tipo=eventos" aria-label="Ver galería de eventos y celebraciones">
+          <span class="encargo-meta"><span>07 / HISTORIAS</span><span>EVENTOS</span></span>
+          <span class="encargo-body"><h3>Eventos y celebraciones</h3><p>Un registro atento a lo que ocurre, las personas y los detalles, con una mirada documental y discreta.</p><span class="encargo-cta"><span>VER GALERÍA</span><b>↗</b></span></span>
         </a>
       </div>
 
@@ -299,27 +293,6 @@
   (() => {
     const section = document.getElementById('encargos');
     if (!section) return;
-
-    // Marca las imágenes disponibles; si falta el archivo, conserva un marco editorial limpio.
-    section.querySelectorAll('.encargo-photo img').forEach((img) => {
-      const frame = img.closest('.encargo-photo');
-      const show = () => frame && frame.classList.add('is-loaded');
-      const hide = () => frame && frame.classList.remove('is-loaded');
-      if (img.complete && img.naturalWidth > 0) show();
-      img.addEventListener('load', show, { once: true });
-      img.addEventListener('error', hide, { once: true });
-    });
-
-    // Al pulsar una tarjeta, se conserva la navegación nativa al formulario y se elige el servicio.
-    section.querySelectorAll('[data-encargo]').forEach((card) => {
-      card.addEventListener('click', () => {
-        const select = document.getElementById('encargo-tipo');
-        if (!select) return;
-        const wanted = card.getAttribute('data-encargo');
-        const option = Array.from(select.options).find((item) => item.text.trim() === wanted || item.value.trim() === wanted);
-        if (option) select.value = option.value || option.text;
-      });
-    });
 
     const form = document.getElementById('encargosForm');
     const status = document.getElementById('encargosFormStatus');

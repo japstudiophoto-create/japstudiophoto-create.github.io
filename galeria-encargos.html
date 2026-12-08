@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eeeae2">
+  <meta name="description" content="Galerías de fotografía por encargo de JAP Studio — José Ángel Pereira, Granada.">
+  <title>Galería de encargos — JAP Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:light;--paper:#eeeae2;--card:#f8f6f1;--ink:#24211d;--muted:#655e55;--line:#c9c1b6;--accent:#875943}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',Arial,sans-serif}
+    a{color:inherit}.gallery-nav{height:76px;padding:0 clamp(22px,6vw,82px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:var(--paper)}
+    .brand{text-decoration:none;font:500 19px 'DM Sans',sans-serif;letter-spacing:.14em}.brand span{font-weight:700}.brand i{font-style:normal;font-weight:400}
+    .back-link,.gallery-nav small,.eyebrow,.gallery-meta,.gallery-footer{font:10px/1.5 'DM Mono',monospace;letter-spacing:.13em;text-transform:uppercase}
+    .back-link{text-decoration:none;color:var(--accent);border-bottom:1px solid #b99c8d;padding-bottom:5px}.gallery-main{width:min(1360px,88vw);margin:0 auto;padding:clamp(48px,8vw,105px) 0 90px}
+    .gallery-meta{display:flex;justify-content:space-between;gap:20px;color:#777067}.gallery-heading{max-width:900px;margin:42px 0 50px}.eyebrow{color:var(--accent)}
+    h1{margin:18px 0 16px;font:500 clamp(48px,8vw,106px)/.98 'Playfair Display',Georgia,serif;letter-spacing:-.045em}h1 i{color:#986b59;font-weight:500}
+    .gallery-intro{max-width:620px;margin:0;color:#59534b;font:400 clamp(16px,1.65vw,20px)/1.7 'DM Sans',Arial,sans-serif}
+    .gallery-grid{display:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}.gallery-grid.is-ready{display:grid}
+    .gallery-item{margin:0;overflow:hidden;background:var(--card);border:1px solid #d4cdc2}.gallery-item a{display:block;cursor:zoom-in}.gallery-item img{display:block;width:100%;height:auto;min-height:180px;object-fit:cover;transition:transform .7s ease}.gallery-item a:hover img{transform:scale(1.025)}
+    .empty-state{display:none;max-width:740px;padding:clamp(28px,5vw,58px);background:#e5e0d7;border:1px solid var(--line)}.empty-state.is-visible{display:block}.empty-state h2{margin:0 0 12px;font:500 clamp(28px,4vw,42px)/1.1 'Playfair Display',Georgia,serif}.empty-state p{margin:0;color:var(--muted);font:14px/1.7 'DM Sans',Arial,sans-serif}
+    .gallery-bottom{margin-top:70px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:24px}.gallery-bottom p{max-width:500px;color:var(--muted);font:13px/1.7 'DM Sans',Arial,sans-serif}.budget-link{display:inline-flex;gap:22px;align-items:center;padding:16px 18px;background:var(--ink);color:#f8f6f1;text-decoration:none;font:10px 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;transition:background .25s}.budget-link:hover{background:var(--accent)}
+    footer{padding:25px clamp(22px,6vw,82px);display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);color:#777067;font:9px 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase}
+    @media(max-width:820px){.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:560px){.gallery-nav{height:66px}.gallery-main{width:calc(100% - 40px);padding-top:42px}.gallery-meta{font-size:8px}.gallery-grid{grid-template-columns:1fr;gap:12px}.gallery-bottom{align-items:flex-start;flex-direction:column}.budget-link{width:100%;justify-content:space-between}footer{flex-direction:column}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+  </style>
+</head>
+<body>
+  <nav class="gallery-nav" aria-label="Navegación de galería">
+    <a class="brand" href="./index.html#inicio"><span>JAP</span> <i>STUDIO</i></a>
+    <a class="back-link" href="./index.html#encargos">← VOLVER A ENCARGOS</a>
+  </nav>
+  <main class="gallery-main">
+    <div class="gallery-meta"><span>JAP STUDIO / FOTOGRAFÍA POR ENCARGO</span><span>GRANADA · ESPAÑA</span></div>
+    <header class="gallery-heading">
+      <p class="eyebrow" id="galleryEyebrow">SELECCIÓN FOTOGRÁFICA</p>
+      <h1 id="galleryTitle">Galería <i>fotográfica.</i></h1>
+      <p class="gallery-intro" id="galleryDescription">Una selección de trabajos de JAP Studio.</p>
+    </header>
+    <section class="gallery-grid" id="galleryGrid" aria-label="Fotografías de la galería"></section>
+    <section class="empty-state" id="emptyState" aria-live="polite">
+      <h2>Esta galería está en preparación.</h2>
+      <p>En esta página aparecerán las fotografías de esta especialidad en una cuadrícula, sin imagen de portada. La galería se completará al incorporar las fotografías correspondientes.</p>
+    </section>
+    <div class="gallery-bottom">
+      <p>¿Tienes una idea o necesitas un reportaje? Cuéntame qué estás buscando y prepararemos una propuesta para tu proyecto.</p>
+      <a class="budget-link" href="./index.html#encargos-presupuesto"><span>CONSULTAR ESTE SERVICIO</span><span>↗</span></a>
+    </div>
+  </main>
+  <footer><span>JOSÉ ÁNGEL PEREIRA · JAP STUDIO</span><span>FOTOGRAFÍA · GRANADA, ESPAÑA</span></footer>
+  <script>
+  (() => {
+    const services = {
+      'comuniones': { title: 'Fotografía de <i>comunión.</i>', eyebrow: '01 / CELEBRACIONES', description: 'Reportajes de comunión naturales y cuidados, atentos a la personalidad, los gestos y los momentos que hacen único cada día.', folder: 'comuniones' },
+      'retrato': { title: 'Retrato <i>individual.</i>', eyebrow: '02 / PERSONAS', description: 'Retratos personales y artísticos construidos desde la luz, la presencia y la expresión de cada persona.', folder: 'retrato' },
+      'familias': { title: 'Fotografía <i>familiar.</i>', eyebrow: '03 / VÍNCULOS', description: 'Imágenes cercanas y espontáneas que recogen la relación y la historia compartida de cada familia.', folder: 'familias' },
+      'parejas': { title: 'Fotografía de <i>parejas.</i>', eyebrow: '04 / RELACIONES', description: 'Sesiones centradas en la complicidad, la cercanía y la manera particular de relacionarse de cada pareja.', folder: 'parejas' },
+      'moda-editorial': { title: 'Moda y <i>editorial.</i>', eyebrow: '05 / IMAGEN', description: 'Propuestas visuales construidas desde el concepto, la dirección de imagen, la localización y la relación entre cuerpo y espacio.', folder: 'moda-editorial' },
+      'marcas-empresas': { title: 'Marcas y <i>empresas.</i>', eyebrow: '06 / COMERCIAL', description: 'Fotografía para comunicar productos, espacios y equipos con coherencia visual, personalidad y atención al detalle.', folder: 'marcas-empresas' },
+      'eventos': { title: 'Eventos y <i>celebraciones.</i>', eyebrow: '07 / HISTORIAS', description: 'Un registro atento a lo que ocurre, las personas y los detalles, con una mirada documental y discreta.', folder: 'eventos' }
+    };
+    const key = new URLSearchParams(window.location.search).get('tipo') || 'comuniones';
+    const service = services[key];
+    const title = document.getElementById('galleryTitle');
+    const eyebrow = document.getElementById('galleryEyebrow');
+    const description = document.getElementById('galleryDescription');
+    const grid = document.getElementById('galleryGrid');
+    const empty = document.getElementById('emptyState');
+    if (!service) {
+      title.textContent = 'Galería no encontrada.';
+      description.textContent = 'El apartado solicitado no está disponible. Vuelve a encargos para elegir otra galería.';
+      empty.classList.add('is-visible');
+      return;
+    }
+    title.innerHTML = service.title;
+    eyebrow.textContent = service.eyebrow;
+    description.textContent = service.description;
+    document.title = service.eyebrow + ' — JAP Studio';
+
+    let settled = 0;
+    let loaded = 0;
+    const total = 15;
+    for (let i = 1; i <= total; i++) {
+      const number = String(i).padStart(2, '0');
+      const path = `./assets/encargos/${service.folder}/${number}.jpg`;
+      const figure = document.createElement('figure');
+      figure.className = 'gallery-item';
+      const link = document.createElement('a');
+      link.href = path;
+      link.target = '_blank';
+      link.rel = 'noreferrer';
+      link.setAttribute('aria-label', `Abrir fotografía ${i} en tamaño completo`);
+      const img = document.createElement('img');
+      img.src = path;
+      img.alt = `${service.folder.replaceAll('-', ' ')} — fotografía ${i}`;
+      img.loading = 'eager';
+      img.decoding = 'async';
+      link.appendChild(img);
+      figure.appendChild(link);
+      grid.appendChild(figure);
+      let finished = false;
+      const result = (ok) => {
+        if (finished) return;
+        finished = true;
+        settled++;
+        if (ok) loaded++;
+        else figure.remove();
+        if (settled === total) {
+          if (loaded) grid.classList.add('is-ready');
+          else empty.classList.add('is-visible');
+        }
+      };
+      img.addEventListener('load', () => result(true), { once: true });
+      img.addEventListener('error', () => result(false), { once: true });
+      if (img.complete) result(img.naturalWidth > 0);
+    }
+  })();
+  </script>
+</body>
+</html>
