@@ -1,24 +1,24 @@
 (() => {
   'use strict';
 
-  const VERSION = 'cinema-20261208-3';
+  // The HTML src attributes are the single source of truth for photo URLs.
+  // Do not assign src again here: doing so with a cache-busting query caused
+  // the browser to fetch every photograph a second time.
   const photoImages = [...document.querySelectorAll('img[data-photo-index]')];
   const photoByNumber = new Map(photoImages.map((img) => [Number(img.dataset.photoIndex), img]));
-  function pathsFor(number) {
-    // La ruta principal acordada es assets/1.jpg ... assets/15.jpg.
-    // Solo se prueban unas pocas variantes por si GitHub recibió otra capitalización o carpeta.
-    return [
-      `./assets/${number}.jpg`,
-      `./assets/${number}.JPG`,
-      `./assets/${number}.jpeg`,
-      `./Assets/${number}.jpg`,
-      `./assets/el-hueco/${number}.jpg`,
-      `./${number}.jpg`
-    ];
+
+  function markImageLoaded(img) {
+    if (!img || !img.complete || img.naturalWidth <= 0) return;
+    img.dataset.loadedSrc = img.currentSrc || img.src;
+    img.classList.remove('eh-image-missing');
+    img.classList.add('is-loaded');
+    img.closest('button')?.classList.remove('is-missing');
+    img.closest('.eh-stage')?.classList.remove('is-missing');
   }
 
-  function flagMissing(img, number) {
-    img.removeAttribute('src');
+  function markImageMissing(img) {
+    if (!img) return;
+    const number = Number(img.dataset.photoIndex);
     img.classList.add('eh-image-missing');
     const trigger = img.closest('button');
     const stage = img.closest('.eh-stage');
@@ -29,38 +29,30 @@
       trigger.setAttribute('aria-label', label);
     }
     if (stage) stage.classList.add('is-missing');
-    if (number === 1 && trigger) {
-      trigger.classList.add('is-missing');
-    }
-    console.error(`JAP Studio: falta la fotografía ${number}.`);
-  }
-
-  function loadPhoto(img, number) {
-    const paths = pathsFor(number);
-    let position = 0;
-    const tryNext = () => {
-      if (position >= paths.length) {
-        flagMissing(img, number);
-        return;
-      }
-      const current = paths[position++];
-      img.onload = () => {
-        img.dataset.loadedSrc = img.currentSrc || img.src;
-        img.classList.remove('eh-image-missing');
-        img.classList.add('is-loaded');
-        img.closest('button')?.classList.remove('is-missing');
-        img.closest('.eh-stage')?.classList.remove('is-missing');
-      };
-      img.onerror = tryNext;
-      img.src = `${current}?v=${VERSION}`;
-    };
-    tryNext();
+    console.error(`JAP Studio: no se pudo cargar assets/${number}.jpg`);
   }
 
   photoImages.forEach((img) => {
     const number = Number(img.dataset.photoIndex);
-    if (Number.isInteger(number) && number >= 1 && number <= 15) loadPhoto(img, number);
-    else flagMissing(img, img.dataset.photoIndex || '?');
+    if (!Number.isInteger(number) || number < 1 || number > 15) {
+      markImageMissing(img);
+      return;
+    }
+
+    // The opening image is eager and high priority. The remaining 14 photos
+    // use native browser lazy-loading and are fetched only near the viewport.
+    if (number === 1) {
+      img.loading = 'eager';
+      img.fetchPriority = 'high';
+    } else {
+      img.loading = 'lazy';
+      img.fetchPriority = 'low';
+    }
+    img.decoding = 'async';
+    img.addEventListener('load', () => markImageLoaded(img), { once: true });
+    img.addEventListener('error', () => markImageMissing(img), { once: true });
+    // The parser may have completed the request before this script executes.
+    markImageLoaded(img);
   });
 
   // Progressive full-screen scene transitions on vertical scroll.
@@ -113,12 +105,21 @@
   let touchStartX = null;
 
   function availableNumbers() {
-    return [...photoByNumber.keys()].filter((number) => photoByNumber.get(number)?.dataset.loadedSrc).sort((a, b) => a - b);
+    // Include all 15 photos, even those not downloaded yet: the lightbox can
+    // request the next one on demand without skipping the narrative sequence.
+    return [...photoByNumber.keys()].filter((number) => {
+      const img = photoByNumber.get(number);
+      return Boolean(img?.getAttribute('src'));
+    }).sort((a, b) => a - b);
+  }
+
+  function imageSource(number) {
+    const img = photoByNumber.get(number);
+    return img?.currentSrc || img?.getAttribute('src') || '';
   }
 
   function setLightboxPhoto(number, animate = true) {
-    const sourceImg = photoByNumber.get(number);
-    const source = sourceImg?.dataset.loadedSrc;
+    const source = imageSource(number);
     if (!source || !lightboxImage) return;
     activeNumber = number;
     if (currentLabel) currentLabel.textContent = String(number).padStart(2, '0');
@@ -131,18 +132,18 @@
         lightbox?.classList.remove('is-changing');
       };
       lightboxImage.onerror = () => lightbox?.classList.remove('is-changing');
+      lightboxImage.alt = `Fotografía ${number} de 15 del proyecto El Hueco ampliada`;
       lightboxImage.src = source;
       if (lightboxImage.complete && lightboxImage.naturalWidth > 0) {
         lightboxImage.classList.add('is-ready');
         lightbox?.classList.remove('is-changing');
       }
-      lightboxImage.alt = `Fotografía ${number} de 15 del proyecto El Hueco ampliada`;
     }, animate ? 150 : 0);
   }
 
   function openLightbox(number, opener) {
     const sourceImg = photoByNumber.get(number);
-    if (!sourceImg?.dataset.loadedSrc || !lightbox) return;
+    if (!sourceImg?.getAttribute('src') || sourceImg.classList.contains('eh-image-missing') || !lightbox) return;
     lastOpener = opener || document.activeElement;
     lightbox.setAttribute('aria-hidden', 'false');
     lightbox.classList.add('is-open');
@@ -153,7 +154,8 @@
     const numbers = availableNumbers();
     const index = numbers.indexOf(number);
     const next = numbers[(index + 1) % numbers.length];
-    if (next && photoByNumber.get(next)?.dataset.loadedSrc) preload.src = photoByNumber.get(next).dataset.loadedSrc;
+    const nextSource = next ? imageSource(next) : '';
+    if (nextSource) preload.src = nextSource;
   }
 
   function closeLightbox() {
