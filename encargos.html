@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="encargos.css">
-  <script src="encargos.js" defer></script>
+  <link rel="stylesheet" href="encargos.css?v=20261208-encargos2">
+  <script src="encargos.js?v=20261208-encargos2" defer></script>
 </head>
 <body>
   <noscript><style>.reveal{opacity:1!important;transform:none!important;filter:none!important}.page-transition{display:none!important}</style></noscript>
@@ -19,6 +19,8 @@
 
   <header class="site-header">
     <a class="wordmark" href="index.html" aria-label="JAP Studio, inicio">JAP <span>STUDIO</span></a>
+    <input class="nav-check" type="checkbox" id="navCheck" aria-label="Abrir o cerrar el menú">
+    <label class="menu-toggle" for="navCheck">MENÚ <span>+</span></label>
     <nav class="main-nav" id="mainNav" aria-label="Navegación principal">
       <a href="index.html">Inicio</a>
       <a href="#servicios">Servicios</a>
@@ -26,7 +28,6 @@
       <a href="#preguntas">Información</a>
       <a class="nav-cta" href="#contacto">Solicitar presupuesto <b>↗</b></a>
     </nav>
-    <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mainNav">MENÚ <span>+</span></button>
   </header>
 
   <main>
@@ -108,11 +109,11 @@
         <div class="contact-heading reveal"><p class="eyebrow">05 — CUÉNTAME QUÉ NECESITAS</p><h2>Hablemos<br>de tu <em>encargo.</em></h2></div>
         <div class="contact-form-wrap reveal">
           <p class="form-intro">Completa los datos básicos y se abrirá un mensaje con la información de tu solicitud para que puedas revisarlo antes de enviarlo.</p>
-          <form id="enquiryForm">
+          <form id="enquiryForm" action="mailto:japstudio.photo@gmail.com" method="post" enctype="text/plain">
             <div class="form-grid">
               <label>Tu nombre<input name="nombre" type="text" autocomplete="name" required placeholder="Nombre y apellidos"></label>
               <label>Correo electrónico<input name="email" type="email" autocomplete="email" required placeholder="nombre@correo.com"></label>
-              <label class="full">¿Qué tipo de encargo tienes?<select name="tipo" required><option value="" selected disabled>Selecciona una opción</option><option>Comuniones</option><option>Retratos</option><option>Familias y parejas</option><option>Eventos</option><option>Moda y editorial</option><option>Marcas y empresas</option><option>Proyecto especial</option><option>Otro / No lo tengo claro</option></select></label>
+              <label class="full">¿Qué tipo de encargo tienes?<select name="tipo" id="tipoEncargo" required><option value="" selected disabled>Selecciona una opción</option><option>Comuniones</option><option>Retratos</option><option>Familias y parejas</option><option>Eventos</option><option>Moda y editorial</option><option>Marcas y empresas</option><option>Proyecto especial</option><option>Otro / No lo tengo claro</option></select></label>
               <label>Fecha aproximada<input name="fecha" type="text" placeholder="Día, mes o temporada"></label>
               <label>Localización<input name="localizacion" type="text" placeholder="Localidad o espacio"></label>
               <label class="full">Cuéntame un poco más<textarea name="mensaje" rows="4" placeholder="Qué necesitas, para qué se utilizarán las fotografías y cualquier detalle que consideres importante."></textarea></label>

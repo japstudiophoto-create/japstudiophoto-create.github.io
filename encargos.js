@@ -1,68 +1,47 @@
 (() => {
   'use strict';
-  const root = document.documentElement;
-  root.classList.add('js-enhanced');
 
-  const menuToggle = document.getElementById('menuToggle');
-  const mainNav = document.getElementById('mainNav');
-  if (menuToggle && mainNav) {
-    menuToggle.addEventListener('click', () => {
-      const isOpen = mainNav.classList.toggle('open');
-      menuToggle.setAttribute('aria-expanded', String(isOpen));
-      const mark = menuToggle.querySelector('span');
-      if (mark) mark.textContent = isOpen ? '−' : '+';
-    });
-    mainNav.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        mainNav.classList.remove('open');
-        menuToggle.setAttribute('aria-expanded', 'false');
-        const mark = menuToggle.querySelector('span');
-        if (mark) mark.textContent = '+';
-      });
-    });
-  }
+  // Enhancements only: core navigation, service links and FAQ use native HTML.
+  const form = document.getElementById('enquiryForm');
+  const serviceSelect = document.getElementById('tipoEncargo');
+  const formNote = document.getElementById('formNote');
 
-  // Las filas de servicios completas son enlaces. Al pulsarlas, el formulario
-  // baja a contacto y deja seleccionado el servicio correspondiente.
-  const serviceSelect = document.querySelector('#enquiryForm select[name="tipo"]');
-  document.querySelectorAll('.service-row[data-service]').forEach((row) => {
-    row.addEventListener('click', () => {
-      if (!serviceSelect) return;
-      const requested = row.dataset.formValue || row.dataset.service;
-      const option = Array.from(serviceSelect.options).find((item) => item.text.trim() === requested);
-      if (option) serviceSelect.value = option.value || option.text;
-    });
-  });
-
-  // Animación progresiva; si IntersectionObserver no está disponible,
-  // mostramos todo el contenido para que nada quede invisible.
-  const revealItems = document.querySelectorAll('.reveal');
-  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if ('IntersectionObserver' in window && !reducedMotion) {
-    const observer = new IntersectionObserver((entries, instance) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          instance.unobserve(entry.target);
+  // Clicking anywhere on a service row still follows its native #contacto link.
+  // This handler only preselects the matching service in the form.
+  if (serviceSelect) {
+    document.querySelectorAll('.service-row[data-service]').forEach((row) => {
+      row.addEventListener('click', () => {
+        const requested = row.dataset.formValue || row.dataset.service;
+        const option = Array.from(serviceSelect.options).find((item) =>
+          item.text.trim().toLocaleLowerCase('es') === requested.trim().toLocaleLowerCase('es')
+        );
+        if (option) {
+          serviceSelect.value = option.value || option.text;
+          serviceSelect.dispatchEvent(new Event('change', { bubbles: true }));
         }
       });
-    }, { threshold: 0.08, rootMargin: '0px 0px -35px 0px' });
-    revealItems.forEach((item) => observer.observe(item));
-  } else {
-    revealItems.forEach((item) => item.classList.add('is-visible'));
+    });
   }
 
-  // Acordeón: mantiene un único bloque abierto para facilitar la lectura.
-  const faqItems = Array.from(document.querySelectorAll('.faq-item'));
-  faqItems.forEach((item) => {
-    item.addEventListener('toggle', () => {
-      if (!item.open) return;
-      faqItems.forEach((other) => { if (other !== item) other.open = false; });
-    });
-  });
+  // Progressive visual entrance without hiding content if JS/observer is unavailable.
+  try {
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if ('IntersectionObserver' in window && !reducedMotion) {
+      const observer = new IntersectionObserver((entries, instance) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            instance.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -35px 0px' });
+      document.querySelectorAll('.reveal').forEach((item) => observer.observe(item));
+    }
+  } catch (error) {
+    // The page remains fully visible and usable without reveal animations.
+  }
 
-  const form = document.getElementById('enquiryForm');
-  const formNote = document.getElementById('formNote');
+  // Submit: open a prefilled email. The form's native mailto action remains as fallback.
   if (form) {
     form.addEventListener('submit', (event) => {
       event.preventDefault();
