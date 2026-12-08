@@ -21,7 +21,7 @@
     if (!img) return;
     img.classList.add('eh-image-missing');
     const number = Number(img.dataset.photoIndex);
-    const label = `No se encuentra la fotografía ${number}. Comprueba que exista assets/${number}.jpg.`;
+    const label = `No se encuentra la fotografía ${number}. Comprueba que ${number}.jpg esté en la raíz del repositorio o dentro de assets.`;
     const trigger = img.closest('button');
     trigger?.classList.add('is-missing');
     if (trigger) {
@@ -32,14 +32,27 @@
     console.error(`JAP Studio: no se pudo cargar ${img.getAttribute('src')}`);
   }
 
-  // Las imágenes ya tienen su src en el HTML. No se vuelve a asignar: así evitamos una segunda descarga.
+  // The user's GitHub link confirms that 1.jpg is stored in the repository root.
+  // Root is therefore the primary path in the HTML. If an individual file is instead
+  // inside /assets, retry that location once, without starting duplicate requests.
   photoImages.forEach((img) => {
-    img.addEventListener('load', () => markLoaded(img), { once: true });
-    img.addEventListener('error', () => markMissing(img), { once: true });
-    // A lazy image may still have complete=true before the browser starts its request.
-    // Only classify it as loaded here; real failures are handled by the error event.
+    img.addEventListener('load', () => markLoaded(img));
+    img.addEventListener('error', () => {
+      const number = Number(img.dataset.photoIndex);
+      if (!img.dataset.assetsFallbackTried && /^\.\/\d+\.jpg(?:\?|$)/.test(img.getAttribute('src') || '')) {
+        img.dataset.assetsFallbackTried = 'true';
+        img.src = `./assets/${number}.jpg?v=jap-root-gallery-r4`;
+        return;
+      }
+      markMissing(img);
+    });
+    // A lazy image can be complete before its deferred request begins.
     if (img.complete && img.naturalWidth > 0) markLoaded(img);
-    else if (img.complete && img.naturalWidth === 0 && img.loading !== 'lazy' && img.currentSrc) markMissing(img);
+    else if (img.complete && img.naturalWidth === 0 && img.loading !== 'lazy' && img.currentSrc) {
+      const number = Number(img.dataset.photoIndex);
+      img.dataset.assetsFallbackTried = 'true';
+      img.src = `./assets/${number}.jpg?v=jap-root-gallery-r4`;
+    }
   });
 
   // Revelado de las escenas al entrar en la zona central de la pantalla.
