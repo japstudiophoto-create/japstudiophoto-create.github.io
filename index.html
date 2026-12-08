@@ -10,7 +10,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:image" content="portada-el-hueco-hq.jpg" />
   <title>JAP Studio — José Ángel Pereira</title>
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=20261208b" />
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
@@ -31,7 +31,10 @@
 
   <main>
     <section class="hero" id="inicio" aria-label="Portada">
-      <div class="hero-image" role="img" aria-label="Juan comparte alimento con dos corderos en el interior de El Gargantón"></div>
+      <picture class="hero-picture" aria-label="Portada de El Hueco">
+        <source media="(max-width: 650px)" srcset="portada-el-hueco-mobile-hq.jpg" />
+        <img class="hero-image" src="portada-el-hueco-hq.jpg" alt="Juan comparte alimento con dos corderos en el interior de El Gargantón" fetchpriority="high" decoding="async" />
+      </picture>
       <div class="hero-shade"></div>
       <div class="hero-meta"><span>FOTOGRAFÍA · GRANADA, ESPAÑA</span><span>EST. JAP STUDIO</span></div>
       <div class="hero-title-wrap">
@@ -86,6 +89,6 @@
   </main>
 
   <footer class="site-footer"><a class="wordmark footer-mark" href="#inicio"><span>JAP</span><i>STUDIO</i></a><div class="footer-middle"><span>JOSÉ ÁNGEL PEREIRA</span><span>GRANADA, ESPAÑA</span></div><div class="footer-right"><a href="https://www.instagram.com/joseangelpereirafotografia/" target="_blank" rel="noreferrer">INSTAGRAM ↗</a><span>© <span id="year"></span> JAP STUDIO</span></div></footer>
-  <script src="script.js"></script>
+  <script src="script.js?v=20261208b"></script>
 </body>
 </html>
