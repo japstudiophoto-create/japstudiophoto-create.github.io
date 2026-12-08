@@ -94,3 +94,91 @@
 @media(max-width:650px){
   .about-image{width:100%;height:auto;min-height:0;max-height:none;aspect-ratio:950 / 960;}
 }
+
+
+/* JAP STUDIO · SOBRE MÍ — separación robusta de retrato y texto (v4)
+   Evita que el tamaño intrínseco del PNG fuerce la columna y se monte sobre el texto. */
+#sobre-mi .about-layout {
+  display: grid !important;
+  grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr) !important;
+  align-items: start !important;
+  gap: clamp(36px, 6vw, 88px) !important;
+  width: 100%;
+}
+#sobre-mi .about-image {
+  display: block !important;
+  position: relative;
+  grid-column: 1;
+  justify-self: start;
+  width: 100%;
+  max-width: 440px;
+  min-width: 0 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  aspect-ratio: 950 / 960;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+#sobre-mi .about-portrait {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center center;
+}
+#sobre-mi .about-text {
+  grid-column: 2;
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  min-width: 0 !important;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+#sobre-mi .about-text > * {
+  max-width: 100%;
+}
+#sobre-mi .about-image figcaption {
+  z-index: 3;
+  left: 16px;
+  right: 16px;
+  bottom: 14px;
+  line-height: 1.5;
+  flex-wrap: wrap;
+}
+@media (max-width: 980px) {
+  #sobre-mi .about-layout {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 42px !important;
+  }
+  #sobre-mi .about-image {
+    grid-column: 1;
+    justify-self: start;
+    width: min(100%, 500px);
+    max-width: 500px;
+  }
+  #sobre-mi .about-text {
+    grid-column: 1;
+    width: 100%;
+  }
+}
+@media (max-width: 650px) {
+  #sobre-mi .about-layout { gap: 34px !important; }
+  #sobre-mi .about-image {
+    width: min(100%, 460px);
+    max-width: 460px;
+  }
+  #sobre-mi .about-image figcaption {
+    left: 13px;
+    right: 13px;
+    bottom: 12px;
+    font-size: 7px;
+  }
+}
