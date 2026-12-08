@@ -21,9 +21,10 @@
 .eh-stage--center{justify-items:center}
 .eh-stage--left{justify-items:start;padding-left:7vw}
 .eh-stage--right{justify-items:end;padding-right:7vw}
-.eh-stage .eh-frame{max-width:88vw;opacity:0;transform:translateY(24px);transition:opacity 1s ease,transform 1.15s cubic-bezier(.2,.7,.2,1)}
+.eh-stage .eh-frame{max-width:88vw;opacity:1;transform:none;transition:opacity 1s ease,transform 1.15s cubic-bezier(.2,.7,.2,1)}
+.gallery-js .eh-stage .eh-frame{opacity:0;transform:translateY(24px)}
 .eh-stage .eh-frame img{max-width:min(88vw,1500px);max-height:84svh}
-.eh-stage.is-visible .eh-frame{opacity:1;transform:translateY(0)}
+.gallery-js .eh-stage.is-visible .eh-frame{opacity:1;transform:translateY(0)}
 .eh-frame--missing{width:min(88vw,900px);min-height:50vh;align-items:center;justify-content:center;background:#191917;border:1px solid rgba(233,230,223,.14)}
 .eh-frame--missing::after{content:attr(data-missing-label);padding:24px;color:#a6a399;font:10px 'DM Mono',monospace;letter-spacing:.12em;text-align:center}
 .eh-frame img.eh-image-missing{display:none}
@@ -37,3 +38,10 @@
 @media(max-width:850px){.eh-opening{grid-template-columns:minmax(0,1.2fr) minmax(240px,.8fr);gap:28px;padding:100px 5vw 74px}.eh-opening-copy h1{font-size:clamp(72px,11vw,120px)}.eh-opening-image{min-height:60vh}.eh-frame--opening img{max-height:70svh}.eh-stage{min-height:82svh;padding-top:7vh;padding-bottom:7vh}}
 @media(max-width:650px){.el-hueco-page .site-header{background:rgba(16,16,15,.9)}.eh-opening{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:26px;min-height:auto;padding:100px 7vw 76px}.eh-opening-image{min-height:0;height:56svh}.eh-frame--opening{height:100%;width:100%}.eh-frame--opening img{max-width:100%;max-height:56svh}.eh-opening-copy{padding:0;max-width:none}.eh-opening-copy h1{font-size:clamp(76px,20vw,120px);margin:25px 0}.eh-intro{font-size:15px;max-width:330px}.eh-opening-bottom{margin-top:30px}.eh-scroll-cue{left:7vw;bottom:22px}.eh-stage{min-height:76svh;padding:6vh 5vw;justify-items:center!important}.eh-stage .eh-frame{max-width:90vw!important;margin:0!important}.eh-stage .eh-frame img{max-width:90vw;max-height:78svh}.eh-ending{min-height:60vh;padding:12vh 7vw}.eh-ending h2{font-size:22vw}}
 @media(prefers-reduced-motion:reduce){.eh-stage .eh-frame{opacity:1;transform:none;transition:none}}
+
+
+/* Carga controlada: nunca mostrar el icono roto del navegador. */
+.eh-frame img[data-photo-index]{opacity:1;transition:opacity .55s ease;}
+.eh-frame img[data-photo-index].is-loaded{opacity:1;}
+.eh-frame--missing{min-height:44vh;}
+.eh-frame--missing::after{content:attr(data-missing-label);}
