@@ -8,3 +8,27 @@ nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classLi
 let lang='es';
 document.getElementById('langSwitch').addEventListener('click',()=>{lang=lang==='es'?'en':'es';document.documentElement.lang=lang;document.querySelectorAll('[data-es][data-en]').forEach(el=>{el.textContent=el.dataset[lang];});document.getElementById('langSwitch').innerHTML=lang==='es'?'ES <span>/</span> EN':'EN <span>/</span> ES';});
 document.getElementById('year').textContent=new Date().getFullYear();
+
+
+// Retrato de José Ángel Pereira: buscar primero en assets y después en la raíz del sitio.
+(() => {
+  const portrait = document.querySelector('[data-about-portrait]');
+  if (!portrait) return;
+  const encodedName = 'granada%20joseangelpereira%20foto%20fotografo%20jaen';
+  const candidates = [
+    `./assets/${encodedName}.png`,
+    `./${encodedName}.png`,
+    `./assets/${encodedName}.PNG`,
+    `./${encodedName}.PNG`
+  ];
+  let index = 0;
+  portrait.addEventListener('error', () => {
+    index += 1;
+    if (index < candidates.length) {
+      portrait.src = `${candidates[index]}?v=20261208-about1`;
+    } else {
+      portrait.closest('.about-image')?.classList.add('about-image--unavailable');
+    }
+  });
+  portrait.src = `${candidates[index]}?v=20261208-about1`;
+})();
