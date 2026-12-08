@@ -2,7 +2,7 @@
   'use strict';
 
   const body = document.body;
-  window.setTimeout(() => body.classList.remove('is-entering'), 90);
+  window.setTimeout(() => body.classList.remove('is-entering'), 720);
   const header = document.getElementById('siteHeader');
   let previousY = window.scrollY;
   let scrollTicking = false;
@@ -100,7 +100,7 @@
   }
 
   // Full-screen page transition for the journey between the portfolio and El Hueco.
-  document.querySelectorAll('a.cinematic-link[href]').forEach((link) => {
+  if (!body.classList.contains('el-hueco-page')) document.querySelectorAll('a.cinematic-link[href]').forEach((link) => {
     link.addEventListener('click', (event) => {
       if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || link.target === '_blank') return;
       const destination = new URL(link.href, window.location.href);
@@ -113,7 +113,7 @@
         if (span) span.textContent = label;
       }
       body.classList.add('is-leaving');
-      window.setTimeout(() => { window.location.href = destination.href; }, 620);
+      window.setTimeout(() => { window.location.href = destination.href; }, 950);
     });
   });
 })();

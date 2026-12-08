@@ -1,80 +1,66 @@
 (() => {
   'use strict';
 
-  // The HTML src attributes are the single source of truth for photo URLs.
-  // Do not assign src again here: doing so with a cache-busting query caused
-  // the browser to fetch every photograph a second time.
+  const body = document.body;
+  window.setTimeout(() => body.classList.remove('is-entering'), 720);
+
   const photoImages = [...document.querySelectorAll('img[data-photo-index]')];
   const photoByNumber = new Map(photoImages.map((img) => [Number(img.dataset.photoIndex), img]));
+  const photoNumbers = [...photoByNumber.keys()].filter((n) => Number.isInteger(n) && n >= 1 && n <= 15).sort((a,b) => a-b);
 
-  function markImageLoaded(img) {
-    if (!img || !img.complete || img.naturalWidth <= 0) return;
+  function markLoaded(img) {
+    if (!img || !img.naturalWidth) return;
     img.dataset.loadedSrc = img.currentSrc || img.src;
-    img.classList.remove('eh-image-missing');
     img.classList.add('is-loaded');
+    img.classList.remove('eh-image-missing');
     img.closest('button')?.classList.remove('is-missing');
     img.closest('.eh-stage')?.classList.remove('is-missing');
   }
 
-  function markImageMissing(img) {
+  function markMissing(img) {
     if (!img) return;
-    const number = Number(img.dataset.photoIndex);
     img.classList.add('eh-image-missing');
+    const number = Number(img.dataset.photoIndex);
+    const label = `No se encuentra la fotografía ${number}. Comprueba que exista assets/${number}.jpg.`;
     const trigger = img.closest('button');
-    const stage = img.closest('.eh-stage');
-    const label = `No se encuentra la fotografía ${number}. Comprueba que esté en assets/${number}.jpg.`;
+    trigger?.classList.add('is-missing');
     if (trigger) {
-      trigger.classList.add('is-missing');
       trigger.dataset.errorLabel = label;
       trigger.setAttribute('aria-label', label);
     }
-    if (stage) stage.classList.add('is-missing');
-    console.error(`JAP Studio: no se pudo cargar assets/${number}.jpg`);
+    img.closest('.eh-stage')?.classList.add('is-missing');
+    console.error(`JAP Studio: no se pudo cargar ${img.getAttribute('src')}`);
   }
 
+  // Las imágenes ya tienen su src en el HTML. No se vuelve a asignar: así evitamos una segunda descarga.
   photoImages.forEach((img) => {
-    const number = Number(img.dataset.photoIndex);
-    if (!Number.isInteger(number) || number < 1 || number > 15) {
-      markImageMissing(img);
-      return;
+    img.addEventListener('load', () => markLoaded(img), { once: true });
+    img.addEventListener('error', () => markMissing(img), { once: true });
+    if (img.complete) {
+      if (img.naturalWidth > 0) markLoaded(img);
+      else markMissing(img);
     }
-
-    // The opening image is eager and high priority. The remaining 14 photos
-    // use native browser lazy-loading and are fetched only near the viewport.
-    if (number === 1) {
-      img.loading = 'eager';
-      img.fetchPriority = 'high';
-    } else {
-      img.loading = 'lazy';
-      img.fetchPriority = 'low';
-    }
-    img.decoding = 'async';
-    img.addEventListener('load', () => markImageLoaded(img), { once: true });
-    img.addEventListener('error', () => markImageMissing(img), { once: true });
-    // The parser may have completed the request before this script executes.
-    markImageLoaded(img);
   });
 
-  // Progressive full-screen scene transitions on vertical scroll.
+  // Revelado de las escenas al entrar en la zona central de la pantalla.
   const stages = [...document.querySelectorAll('.eh-stage')];
   const ending = document.querySelector('.eh-ending');
   if ('IntersectionObserver' in window) {
-    document.body.classList.add('eh-js');
-    const stageObserver = new IntersectionObserver((entries, observer) => {
+    body.classList.add('eh-js');
+    const sceneObserver = new IntersectionObserver((entries, observer) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add('is-visible');
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.16, rootMargin: '0px 0px -7% 0px' });
-    stages.forEach((stage) => stageObserver.observe(stage));
+    }, { threshold: 0.08, rootMargin: '-14% 0px -14% 0px' });
+    [...stages, ...(ending ? [ending] : [])].forEach((scene) => sceneObserver.observe(scene));
   } else {
-    stages.forEach((stage) => stage.classList.add('is-visible'));
-    ending?.classList.add('is-visible');
+    [...stages, ...(ending ? [ending] : [])].forEach((scene) => scene.classList.add('is-visible'));
   }
 
-  // Reading progress line.
+  // Barra de progreso de lectura.
   const progressBar = document.getElementById('ehProgressBar');
   let progressPending = false;
   const updateProgress = () => {
@@ -92,7 +78,7 @@
   }, { passive: true });
   updateProgress();
 
-  // Immersive lightbox: click any of the 15 photos to enlarge, then move with arrows or keyboard.
+  // Visor inmersivo. Utiliza la misma URL de la imagen de la secuencia para aprovechar la caché del navegador.
   const lightbox = document.getElementById('ehLightbox');
   const lightboxImage = document.getElementById('ehLightboxImage');
   const currentLabel = document.getElementById('ehLightboxCurrent');
@@ -101,79 +87,81 @@
   const nextButton = document.getElementById('ehLightboxNext');
   let activeNumber = 1;
   let lastOpener = null;
-  let imageChangeTimer = 0;
+  let loadToken = 0;
   let touchStartX = null;
 
-  function availableNumbers() {
-    // Include all 15 photos, even those not downloaded yet: the lightbox can
-    // request the next one on demand without skipping the narrative sequence.
-    return [...photoByNumber.keys()].filter((number) => {
-      const img = photoByNumber.get(number);
-      return Boolean(img?.getAttribute('src'));
-    }).sort((a, b) => a - b);
+  function waitForSource(img) {
+    if (!img) return Promise.resolve(false);
+    img.loading = 'eager';
+    if (img.complete) return Promise.resolve(img.naturalWidth > 0);
+    return new Promise((resolve) => {
+      const finish = () => resolve(img.naturalWidth > 0);
+      img.addEventListener('load', finish, { once: true });
+      img.addEventListener('error', finish, { once: true });
+      if (img.complete) finish();
+    });
   }
 
-  function imageSource(number) {
+  async function setLightboxPhoto(number, animate = true) {
     const img = photoByNumber.get(number);
-    return img?.currentSrc || img?.getAttribute('src') || '';
-  }
-
-  function setLightboxPhoto(number, animate = true) {
-    const source = imageSource(number);
-    if (!source || !lightboxImage) return;
+    if (!img || !lightboxImage) return;
+    const token = ++loadToken;
     activeNumber = number;
     if (currentLabel) currentLabel.textContent = String(number).padStart(2, '0');
     lightbox?.classList.toggle('is-changing', animate);
     lightboxImage.classList.remove('is-ready');
-    window.clearTimeout(imageChangeTimer);
-    imageChangeTimer = window.setTimeout(() => {
-      lightboxImage.onload = () => {
-        lightboxImage.classList.add('is-ready');
-        lightbox?.classList.remove('is-changing');
-      };
-      lightboxImage.onerror = () => lightbox?.classList.remove('is-changing');
-      lightboxImage.alt = `Fotografía ${number} de 15 del proyecto El Hueco ampliada`;
-      lightboxImage.src = source;
-      if (lightboxImage.complete && lightboxImage.naturalWidth > 0) {
+    const loaded = await waitForSource(img);
+    if (token !== loadToken) return;
+    if (!loaded) {
+      lightbox?.classList.remove('is-changing');
+      lightboxImage.alt = `No se ha podido cargar la fotografía ${number} de El Hueco`;
+      return;
+    }
+    const source = img.currentSrc || img.src;
+    lightboxImage.onload = () => {
+      if (token !== loadToken) return;
+      lightboxImage.classList.add('is-ready');
+      lightbox?.classList.remove('is-changing');
+    };
+    lightboxImage.onerror = () => {
+      if (token === loadToken) lightbox?.classList.remove('is-changing');
+    };
+    lightboxImage.src = source;
+    lightboxImage.alt = `Fotografía ${number} de 15 del proyecto El Hueco ampliada`;
+    if (lightboxImage.complete && lightboxImage.naturalWidth > 0) {
+      try { await lightboxImage.decode(); } catch (_) {}
+      if (token === loadToken) {
         lightboxImage.classList.add('is-ready');
         lightbox?.classList.remove('is-changing');
       }
-    }, animate ? 150 : 0);
+    }
   }
 
   function openLightbox(number, opener) {
-    const sourceImg = photoByNumber.get(number);
-    if (!sourceImg?.getAttribute('src') || sourceImg.classList.contains('eh-image-missing') || !lightbox) return;
+    if (!photoByNumber.has(number) || !lightbox) return;
     lastOpener = opener || document.activeElement;
     lightbox.setAttribute('aria-hidden', 'false');
     lightbox.classList.add('is-open');
-    document.body.classList.add('lightbox-open');
+    body.classList.add('lightbox-open');
     setLightboxPhoto(number, false);
     closeButton?.focus({ preventScroll: true });
-    const preload = new Image();
-    const numbers = availableNumbers();
-    const index = numbers.indexOf(number);
-    const next = numbers[(index + 1) % numbers.length];
-    const nextSource = next ? imageSource(next) : '';
-    if (nextSource) preload.src = nextSource;
   }
 
   function closeLightbox() {
     if (!lightbox) return;
+    ++loadToken;
     lightbox.classList.remove('is-open', 'is-changing');
     lightbox.setAttribute('aria-hidden', 'true');
-    document.body.classList.remove('lightbox-open');
+    body.classList.remove('lightbox-open');
     lightboxImage?.classList.remove('is-ready');
-    window.clearTimeout(imageChangeTimer);
     if (lastOpener && typeof lastOpener.focus === 'function') lastOpener.focus({ preventScroll: true });
   }
 
   function moveLightbox(direction) {
-    const numbers = availableNumbers();
-    if (numbers.length < 2) return;
-    let index = numbers.indexOf(activeNumber);
-    index = (index + direction + numbers.length) % numbers.length;
-    setLightboxPhoto(numbers[index], true);
+    if (photoNumbers.length < 2) return;
+    const index = photoNumbers.indexOf(activeNumber);
+    const nextIndex = (index + direction + photoNumbers.length) % photoNumbers.length;
+    setLightboxPhoto(photoNumbers[nextIndex], true);
   }
 
   document.querySelectorAll('[data-open-photo]').forEach((trigger) => {
@@ -197,7 +185,7 @@
     touchStartX = null;
   }, { passive: true });
 
-  // A subtle full-screen exit curtain when returning to the portfolio.
+  // Cortinilla cinematográfica al salir del proyecto hacia el portfolio.
   document.querySelectorAll('a.cinematic-link[href]').forEach((link) => {
     link.addEventListener('click', (event) => {
       if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || link.target === '_blank') return;
@@ -208,8 +196,8 @@
       const label = link.dataset.transitionLabel || 'JAP STUDIO';
       const span = curtain?.querySelector('span');
       if (span) span.textContent = label;
-      document.body.classList.add('is-leaving');
-      window.setTimeout(() => { window.location.href = destination.href; }, 620);
+      body.classList.add('is-leaving');
+      window.setTimeout(() => { window.location.href = destination.href; }, 950);
     });
   });
 
