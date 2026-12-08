@@ -4,75 +4,123 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#10100f" />
-  <meta name="description" content="El Hueco, proyecto fotográfico de José Ángel Pereira. Una mirada a la vida cotidiana y la memoria afectiva de El Gargantón, Bélmez de la Moraleda." />
+  <meta name="description" content="El Hueco, proyecto fotográfico de José Ángel Pereira sobre la vida cotidiana, los vínculos y la memoria afectiva de El Gargantón, Bélmez de la Moraleda (Jaén)." />
   <meta property="og:title" content="El Hueco — JAP Studio" />
   <meta property="og:description" content="Un relato fotográfico sobre la vida cotidiana, los vínculos y la memoria de un lugar." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://japstudiophoto-create.github.io/portada-el-hueco-hq.jpg" />
   <title>El Hueco — JAP Studio · José Ángel Pereira</title>
-  <link rel="stylesheet" href="./styles.css?v=20261208f" />
-  <link rel="stylesheet" href="./el-hueco.css?v=20261208f" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css?v=cinema-20261208-3" />
+  <link rel="stylesheet" href="./el-hueco.css?v=cinema-20261208-3" />
 </head>
-<body class="el-hueco-page">
+<body class="el-hueco-page is-entering">
+  <div class="page-curtain" aria-hidden="true"><span>JAP STUDIO</span></div>
   <div class="grain" aria-hidden="true"></div>
+  <div class="eh-progress" aria-hidden="true"><span id="ehProgressBar"></span></div>
   <header class="site-header" id="siteHeader">
-    <a class="wordmark" href="./index.html#inicio" aria-label="JAP Studio, inicio"><span>JAP</span><i>STUDIO</i></a>
-    <nav class="main-nav" aria-label="Navegación principal">
-      <a href="./index.html#inicio" data-es="Inicio" data-en="Home">Inicio</a>
-      <a href="./index.html#proyectos" data-es="Proyectos" data-en="Projects">Proyectos</a>
-      <a href="./index.html#encargos" data-es="Encargos" data-en="Commissions">Encargos</a>
-      <a href="./index.html#sobre-mi" data-es="Sobre mí" data-en="About">Sobre mí</a>
-      <a href="./index.html#contacto" data-es="Contacto" data-en="Contact">Contacto</a>
+    <a class="wordmark cinematic-link" data-transition-label="JAP STUDIO" href="./index.html#inicio" aria-label="JAP Studio, inicio"><span>JAP</span><i>STUDIO</i></a>
+    <nav class="main-nav" id="mainNav" aria-label="Navegación principal">
+      <a class="cinematic-link" data-transition-label="JAP STUDIO" href="./index.html#inicio" data-es="Inicio" data-en="Home">Inicio</a>
+      <a class="cinematic-link" data-transition-label="JAP STUDIO" href="./index.html#proyectos" data-es="Proyectos" data-en="Projects">Proyectos</a>
+      <a class="cinematic-link" data-transition-label="JAP STUDIO" href="./index.html#encargos" data-es="Encargos" data-en="Commissions">Encargos</a>
+      <a class="cinematic-link" data-transition-label="JAP STUDIO" href="./index.html#sobre-mi" data-es="Sobre mí" data-en="About">Sobre mí</a>
+      <a class="cinematic-link" data-transition-label="JAP STUDIO" href="./index.html#contacto" data-es="Contacto" data-en="Contact">Contacto</a>
     </nav>
     <div class="header-tools">
-      <button class="lang-switch" id="langSwitch" aria-label="Cambiar idioma">ES <span>/</span> EN</button>
-      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
+      <button class="lang-switch" id="langSwitch" type="button" aria-label="Cambiar idioma">ES <span>/</span> EN</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
     </div>
   </header>
 
   <main>
     <section class="eh-opening" aria-labelledby="eh-title">
-      <div class="eh-opening-image">
-        <figure class="eh-frame eh-frame--opening" data-photo-frame="1">
-          <img src="./assets/1.jpg?v=20261208f" data-photo-index="1" alt="Fotografía 1 de 15 del proyecto El Hueco" fetchpriority="high" decoding="async" />
-        </figure>
-      </div>
+      <button class="eh-opening-trigger" type="button" data-open-photo="1" aria-label="Ampliar fotografía 1 de 15">
+        <img class="eh-opening-image" data-photo-index="1" src="./assets/1.jpg" alt="Fotografía 1 de 15 del proyecto El Hueco" fetchpriority="high" decoding="async" />
+      </button>
+      <div class="eh-opening-shade"></div>
+      <div class="eh-opening-meta"><span>JAP STUDIO · PROYECTO PERSONAL</span><span>EL GARGANTÓN · JAÉN</span></div>
       <div class="eh-opening-copy">
-        <p class="eh-kicker" data-es="PROYECTO FOTOGRÁFICO · JAÉN, ESPAÑA" data-en="PHOTOGRAPHIC PROJECT · JAÉN, SPAIN">PROYECTO FOTOGRÁFICO · JAÉN, ESPAÑA</p>
+        <p class="eh-kicker" data-es="PROYECTO FOTOGRÁFICO · 2026" data-en="PHOTOGRAPHIC PROJECT · 2026">PROYECTO FOTOGRÁFICO · 2026</p>
         <h1 id="eh-title">El<br /><i>Hueco.</i></h1>
-        <p class="eh-intro" data-es="Un relato íntimo construido desde los gestos cotidianos, los objetos y la memoria afectiva de un lugar." data-en="An intimate story built from everyday gestures, objects and the emotional memory of a place.">Un relato íntimo construido desde los gestos cotidianos, los objetos y la memoria afectiva de un lugar.</p>
+        <p class="eh-intro" data-es="La vida cotidiana de un lugar. Los gestos, los animales, los objetos y la memoria afectiva que permanece en ellos." data-en="The everyday life of a place. Gestures, animals, objects and the emotional memory they hold.">La vida cotidiana de un lugar. Los gestos, los animales, los objetos y la memoria afectiva que permanece en ellos.</p>
         <div class="eh-opening-bottom"><span>JOSÉ ÁNGEL PEREIRA</span><span>01 — 15</span></div>
       </div>
-      <a class="eh-scroll-cue" href="#secuencia" aria-label="Continuar la secuencia"><span data-es="ENTRAR EN LA SECUENCIA" data-en="ENTER THE SEQUENCE">ENTRAR EN LA SECUENCIA</span><b>↓</b></a>
+      <a class="eh-scroll-cue" href="#secuencia"><span data-es="ENTRAR EN LA SECUENCIA" data-en="ENTER THE SEQUENCE">ENTRAR EN LA SECUENCIA</span><b>↓</b></a>
+      <span class="eh-opening-vertical">EL HUECO · 01 / 15</span>
     </section>
 
     <section class="eh-sequence" id="secuencia" aria-label="Secuencia fotográfica de El Hueco">
-      <section class="eh-stage eh-stage--right" aria-label="Fotografía 2 de 15"><figure class="eh-frame" data-photo-frame="2"><img src="./assets/2.jpg?v=20261208f" data-photo-index="2" alt="Fotografía 2 de 15 del proyecto El Hueco" loading="lazy" decoding="async" /></figure></section>
-      <section class="eh-stage eh-stage--left" aria-label="Fotografía 3 de 15"><figure class="eh-frame" data-photo-frame="3"><img src="./assets/3.jpg?v=20261208f" data-photo-index="3" alt="Fotografía 3 de 15 del proyecto El Hueco" loading="lazy" decoding="async" /></figure></section>
-      <section class="eh-stage eh-stage--center" aria-label="Fotografía 4 de 15"><figure class="eh-frame" data-photo-frame="4"><img src="./assets/4.jpg?v=20261208f" data-photo-index="4" alt="Fotografía 4 de 15 del proyecto El Hueco" loading="lazy" decoding="async" /></figure></section>
-      <section class="eh-stage eh-stage--right" aria-label="Fotografía 5 de 15"><figure class="eh-frame" data-photo-frame="5"><img src="./assets/5.jpg?v=20261208f" data-photo-index="5" alt="Fotografía 5 de 15 del proyecto El Hueco" loading="lazy" decoding="async" /></figure></section>
-      <section class="eh-stage eh-stage--left" aria-label="Fotografía 6 de 15"><figure class="eh-frame" data-photo-frame="6"><img src="./assets/6.jpg?v=20261208f" data-photo-index="6" alt="Fotografía 6 de 15 del proyecto El Hueco" loading="lazy" decoding="async" /></figure></section>
-      <section class="eh-stage eh-stage--center" aria-label="Fotografía 7 de 15"><figure class="eh-frame" data-photo-frame="7"><img src="./assets/7.jpg?v=20261208f" data-photo-index="7" alt="Fotografía 7 de 15 del proyecto El Hueco" loading="lazy" decoding="async" /></figure></section>
-      <section class="eh-stage eh-stage--right" aria-label="Fotografía 8 de 15"><figure class="eh-frame" data-photo-frame="8"><img src="./assets/8.jpg?v=20261208f" data-photo-index="8" alt="Fotografía 8 de 15 del proyecto El Hueco" loading="lazy" decoding="async" /></figure></section>
-      <section class="eh-stage eh-stage--left" aria-label="Fotografía 9 de 15"><figure class="eh-frame" data-photo-frame="9"><img src="./assets/9.jpg?v=20261208f" data-photo-index="9" alt="Fotografía 9 de 15 del proyecto El Hueco" loading="lazy" decoding="async" /></figure></section>
-      <section class="eh-stage eh-stage--center" aria-label="Fotografía 10 de 15"><figure class="eh-frame" data-photo-frame="10"><img src="./assets/10.jpg?v=20261208f" data-photo-index="10" alt="Fotografía 10 de 15 del proyecto El Hueco" loading="lazy" decoding="async" /></figure></section>
-      <section class="eh-stage eh-stage--right" aria-label="Fotografía 11 de 15"><figure class="eh-frame" data-photo-frame="11"><img src="./assets/11.jpg?v=20261208f" data-photo-index="11" alt="Fotografía 11 de 15 del proyecto El Hueco" loading="lazy" decoding="async" /></figure></section>
-      <section class="eh-stage eh-stage--left" aria-label="Fotografía 12 de 15"><figure class="eh-frame" data-photo-frame="12"><img src="./assets/12.jpg?v=20261208f" data-photo-index="12" alt="Fotografía 12 de 15 del proyecto El Hueco" loading="lazy" decoding="async" /></figure></section>
-      <section class="eh-stage eh-stage--center" aria-label="Fotografía 13 de 15"><figure class="eh-frame" data-photo-frame="13"><img src="./assets/13.jpg?v=20261208f" data-photo-index="13" alt="Fotografía 13 de 15 del proyecto El Hueco" loading="lazy" decoding="async" /></figure></section>
-      <section class="eh-stage eh-stage--right" aria-label="Fotografía 14 de 15"><figure class="eh-frame" data-photo-frame="14"><img src="./assets/14.jpg?v=20261208f" data-photo-index="14" alt="Fotografía 14 de 15 del proyecto El Hueco" loading="lazy" decoding="async" /></figure></section>
-      <section class="eh-stage eh-stage--left" aria-label="Fotografía 15 de 15"><figure class="eh-frame" data-photo-frame="15"><img src="./assets/15.jpg?v=20261208f" data-photo-index="15" alt="Fotografía 15 de 15 del proyecto El Hueco" loading="lazy" decoding="async" /></figure></section>
+      <section class="eh-stage eh-stage--wide" data-photo-stage="2" aria-label="Fotografía 2 de 15">
+        <span class="eh-stage-number">02 / 15</span><button class="eh-image-trigger" type="button" data-open-photo="2" aria-label="Ampliar fotografía 2 de 15"><img data-photo-index="2" src="./assets/2.jpg" alt="Fotografía 2 de 15 del proyecto El Hueco" loading="lazy" decoding="async" /></button>
+      </section>
+      <section class="eh-stage eh-stage--left" data-photo-stage="3" aria-label="Fotografía 3 de 15">
+        <span class="eh-stage-number">03 / 15</span><button class="eh-image-trigger" type="button" data-open-photo="3" aria-label="Ampliar fotografía 3 de 15"><img data-photo-index="3" src="./assets/3.jpg" alt="Fotografía 3 de 15 del proyecto El Hueco" loading="lazy" decoding="async" /></button>
+      </section>
+      <section class="eh-stage eh-stage--center" data-photo-stage="4" aria-label="Fotografía 4 de 15">
+        <span class="eh-stage-number">04 / 15</span><button class="eh-image-trigger" type="button" data-open-photo="4" aria-label="Ampliar fotografía 4 de 15"><img data-photo-index="4" src="./assets/4.jpg" alt="Fotografía 4 de 15 del proyecto El Hueco" loading="lazy" decoding="async" /></button>
+      </section>
+      <section class="eh-stage eh-stage--right" data-photo-stage="5" aria-label="Fotografía 5 de 15">
+        <span class="eh-stage-number">05 / 15</span><button class="eh-image-trigger" type="button" data-open-photo="5" aria-label="Ampliar fotografía 5 de 15"><img data-photo-index="5" src="./assets/5.jpg" alt="Fotografía 5 de 15 del proyecto El Hueco" loading="lazy" decoding="async" /></button>
+      </section>
+      <section class="eh-stage eh-stage--wide" data-photo-stage="6" aria-label="Fotografía 6 de 15">
+        <span class="eh-stage-number">06 / 15</span><button class="eh-image-trigger" type="button" data-open-photo="6" aria-label="Ampliar fotografía 6 de 15"><img data-photo-index="6" src="./assets/6.jpg" alt="Fotografía 6 de 15 del proyecto El Hueco" loading="lazy" decoding="async" /></button>
+      </section>
+      <section class="eh-stage eh-stage--left" data-photo-stage="7" aria-label="Fotografía 7 de 15">
+        <span class="eh-stage-number">07 / 15</span><button class="eh-image-trigger" type="button" data-open-photo="7" aria-label="Ampliar fotografía 7 de 15"><img data-photo-index="7" src="./assets/7.jpg" alt="Fotografía 7 de 15 del proyecto El Hueco" loading="lazy" decoding="async" /></button>
+      </section>
+      <section class="eh-stage eh-stage--center" data-photo-stage="8" aria-label="Fotografía 8 de 15">
+        <span class="eh-stage-number">08 / 15</span><button class="eh-image-trigger" type="button" data-open-photo="8" aria-label="Ampliar fotografía 8 de 15"><img data-photo-index="8" src="./assets/8.jpg" alt="Fotografía 8 de 15 del proyecto El Hueco" loading="lazy" decoding="async" /></button>
+      </section>
+      <section class="eh-stage eh-stage--right" data-photo-stage="9" aria-label="Fotografía 9 de 15">
+        <span class="eh-stage-number">09 / 15</span><button class="eh-image-trigger" type="button" data-open-photo="9" aria-label="Ampliar fotografía 9 de 15"><img data-photo-index="9" src="./assets/9.jpg" alt="Fotografía 9 de 15 del proyecto El Hueco" loading="lazy" decoding="async" /></button>
+      </section>
+      <section class="eh-stage eh-stage--wide" data-photo-stage="10" aria-label="Fotografía 10 de 15">
+        <span class="eh-stage-number">10 / 15</span><button class="eh-image-trigger" type="button" data-open-photo="10" aria-label="Ampliar fotografía 10 de 15"><img data-photo-index="10" src="./assets/10.jpg" alt="Fotografía 10 de 15 del proyecto El Hueco" loading="lazy" decoding="async" /></button>
+      </section>
+      <section class="eh-stage eh-stage--left" data-photo-stage="11" aria-label="Fotografía 11 de 15">
+        <span class="eh-stage-number">11 / 15</span><button class="eh-image-trigger" type="button" data-open-photo="11" aria-label="Ampliar fotografía 11 de 15"><img data-photo-index="11" src="./assets/11.jpg" alt="Fotografía 11 de 15 del proyecto El Hueco" loading="lazy" decoding="async" /></button>
+      </section>
+      <section class="eh-stage eh-stage--center" data-photo-stage="12" aria-label="Fotografía 12 de 15">
+        <span class="eh-stage-number">12 / 15</span><button class="eh-image-trigger" type="button" data-open-photo="12" aria-label="Ampliar fotografía 12 de 15"><img data-photo-index="12" src="./assets/12.jpg" alt="Fotografía 12 de 15 del proyecto El Hueco" loading="lazy" decoding="async" /></button>
+      </section>
+      <section class="eh-stage eh-stage--right" data-photo-stage="13" aria-label="Fotografía 13 de 15">
+        <span class="eh-stage-number">13 / 15</span><button class="eh-image-trigger" type="button" data-open-photo="13" aria-label="Ampliar fotografía 13 de 15"><img data-photo-index="13" src="./assets/13.jpg" alt="Fotografía 13 de 15 del proyecto El Hueco" loading="lazy" decoding="async" /></button>
+      </section>
+      <section class="eh-stage eh-stage--wide" data-photo-stage="14" aria-label="Fotografía 14 de 15">
+        <span class="eh-stage-number">14 / 15</span><button class="eh-image-trigger" type="button" data-open-photo="14" aria-label="Ampliar fotografía 14 de 15"><img data-photo-index="14" src="./assets/14.jpg" alt="Fotografía 14 de 15 del proyecto El Hueco" loading="lazy" decoding="async" /></button>
+      </section>
+      <section class="eh-stage eh-stage--center eh-stage--last" data-photo-stage="15" aria-label="Fotografía 15 de 15">
+        <span class="eh-stage-number">15 / 15</span><button class="eh-image-trigger" type="button" data-open-photo="15" aria-label="Ampliar fotografía 15 de 15"><img data-photo-index="15" src="./assets/15.jpg" alt="Fotografía 15 de 15 del proyecto El Hueco" loading="lazy" decoding="async" /></button>
+      </section>
     </section>
 
-    <section class="eh-ending">
-      <p class="eh-kicker">JAP STUDIO · PROYECTOS PERSONALES</p>
+    <section class="eh-ending" aria-label="Cierre del proyecto">
+      <p class="eh-kicker" data-es="FIN DEL RELATO · JAP STUDIO" data-en="END OF THE STORY · JAP STUDIO">FIN DEL RELATO · JAP STUDIO</p>
       <h2>El Hueco<span>.</span></h2>
-      <a class="eh-back-link" href="./index.html#proyectos"><span data-es="VOLVER A LOS PROYECTOS" data-en="BACK TO PROJECTS">VOLVER A LOS PROYECTOS</span><b>↗</b></a>
+      <div class="eh-ending-next"><span data-es="SIGUIENTE EN PROYECTOS PERSONALES" data-en="NEXT IN PERSONAL PROJECTS">SIGUIENTE EN PROYECTOS PERSONALES</span><strong>Pasatiempo <i>Radical</i></strong></div>
+      <a class="eh-back-link cinematic-link" data-transition-label="JAP STUDIO" href="./index.html#otros-proyectos"><span data-es="VOLVER AL ÍNDICE DE PROYECTOS" data-en="BACK TO PROJECT INDEX">VOLVER AL ÍNDICE DE PROYECTOS</span><b>↗</b></a>
     </section>
   </main>
 
-  <footer class="site-footer"><a class="wordmark footer-mark" href="./index.html#inicio"><span>JAP</span><i>STUDIO</i></a><div class="footer-middle"><span>JOSÉ ÁNGEL PEREIRA</span><span>GRANADA, ESPAÑA</span></div><div class="footer-right"><a href="https://www.instagram.com/joseangelpereirafotografia/" target="_blank" rel="noreferrer">INSTAGRAM ↗</a><span>© <span id="year"></span> JAP STUDIO</span></div></footer>
+  <footer class="site-footer">
+    <a class="wordmark footer-mark cinematic-link" data-transition-label="JAP STUDIO" href="./index.html#inicio"><span>JAP</span><i>STUDIO</i></a>
+    <div class="footer-middle"><span>JOSÉ ÁNGEL PEREIRA</span><span>GRANADA, ESPAÑA</span></div>
+    <div class="footer-right"><a href="https://www.instagram.com/joseangelpereirafotografia/" target="_blank" rel="noreferrer">INSTAGRAM ↗</a><span>© <span id="year"></span> JAP STUDIO</span></div>
+  </footer>
 
-  <script src="./script.js?v=20261208f"></script>
-  <script src="./el-hueco.js?v=20261208f"></script>
+  <div class="eh-lightbox" id="ehLightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Visor fotográfico de El Hueco">
+    <button class="eh-lightbox-close" id="ehLightboxClose" type="button" aria-label="Cerrar fotografía">×</button>
+    <button class="eh-lightbox-nav eh-lightbox-prev" id="ehLightboxPrev" type="button" aria-label="Fotografía anterior">←</button>
+    <figure class="eh-lightbox-figure"><img id="ehLightboxImage" alt="Fotografía ampliada de El Hueco" /></figure>
+    <button class="eh-lightbox-nav eh-lightbox-next" id="ehLightboxNext" type="button" aria-label="Fotografía siguiente">→</button>
+    <div class="eh-lightbox-counter"><span id="ehLightboxCurrent">01</span><i>/</i>15</div>
+    <p class="eh-lightbox-tip" data-es="ESC PARA CERRAR · ← → PARA AVANZAR" data-en="ESC TO CLOSE · ← → TO NAVIGATE">ESC PARA CERRAR · ← → PARA AVANZAR</p>
+  </div>
+
+  <script src="./script.js?v=cinema-20261208-3"></script>
+  <script src="./el-hueco.js?v=cinema-20261208-3"></script>
 </body>
 </html>

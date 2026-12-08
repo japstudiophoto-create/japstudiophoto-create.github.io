@@ -1,39 +1,119 @@
-const header=document.getElementById('siteHeader');
-let lastY=window.scrollY;
-window.addEventListener('scroll',()=>{const y=window.scrollY;header.classList.toggle('scrolled',y>30);if(y>150&&y>lastY+3)header.classList.add('hidden');else if(y<lastY-3)header.classList.remove('hidden');lastY=y;},{passive:true});
-const toggle=document.getElementById('menuToggle');
-const nav=document.querySelector('.main-nav');
-toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Cerrar menú':'Abrir menú');});
-nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');}));
-let lang='es';
-document.getElementById('langSwitch').addEventListener('click',()=>{lang=lang==='es'?'en':'es';document.documentElement.lang=lang;document.querySelectorAll('[data-es][data-en]').forEach(el=>{el.textContent=el.dataset[lang];});document.getElementById('langSwitch').innerHTML=lang==='es'?'ES <span>/</span> EN':'EN <span>/</span> ES';});
-document.getElementById('year').textContent=new Date().getFullYear();
-
-
-// Retrato de José Ángel Pereira: busca el nombre exacto tanto en assets como en la raíz.
 (() => {
-  const portrait = document.querySelector('[data-about-portrait]');
-  if (!portrait) return;
+  'use strict';
 
-  const fileName = 'granada joseangelpereira foto fotografo jaen.png';
-  const encodedName = encodeURIComponent(fileName);
-  const candidates = [
-    `./assets/${encodedName}`,
-    `./${encodedName}`,
-    `./assets/${encodedName.replace(/\.png$/i, '.PNG')}`,
-    `./${encodedName.replace(/\.png$/i, '.PNG')}`
-  ];
+  const body = document.body;
+  window.setTimeout(() => body.classList.remove('is-entering'), 90);
+  const header = document.getElementById('siteHeader');
+  let previousY = window.scrollY;
+  let scrollTicking = false;
 
-  let attempt = 0;
-  const tryNext = () => {
-    if (attempt >= candidates.length) {
-      portrait.closest('.about-image')?.classList.add('about-image--unavailable');
-      return;
+  const updateHeader = () => {
+    const currentY = window.scrollY;
+    if (header) {
+      header.classList.toggle('scrolled', currentY > 24);
+      if (currentY > 150 && currentY > previousY + 3) header.classList.add('hidden');
+      else if (currentY < previousY - 3 || currentY < 50) header.classList.remove('hidden');
     }
-    const next = candidates[attempt++];
-    portrait.src = `${next}?v=20261208-about2`;
+    previousY = currentY;
+    scrollTicking = false;
   };
+  window.addEventListener('scroll', () => {
+    if (!scrollTicking) {
+      window.requestAnimationFrame(updateHeader);
+      scrollTicking = true;
+    }
+  }, { passive: true });
 
-  portrait.addEventListener('error', tryNext);
-  portrait.src = `${candidates[attempt++]}?v=20261208-about2`;
+  const menuToggle = document.getElementById('menuToggle');
+  const nav = document.getElementById('mainNav');
+  if (menuToggle && nav) {
+    menuToggle.addEventListener('click', () => {
+      const isOpen = nav.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.setAttribute('aria-label', isOpen ? 'Cerrar menú' : 'Abrir menú');
+    });
+    nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
+      nav.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    }));
+  }
+
+  const langButton = document.getElementById('langSwitch');
+  const langStorageKey = 'japstudio-language';
+  const preferredLanguage = (() => {
+    try {
+      const saved = localStorage.getItem(langStorageKey);
+      if (saved === 'es' || saved === 'en') return saved;
+    } catch (_) {}
+    return (navigator.language || 'es').toLowerCase().startsWith('en') ? 'en' : 'es';
+  })();
+  let language = preferredLanguage;
+  const applyLanguage = (next) => {
+    language = next;
+    document.documentElement.lang = language;
+    document.querySelectorAll('[data-es][data-en]').forEach((element) => {
+      element.textContent = element.dataset[language];
+    });
+    if (langButton) langButton.innerHTML = language === 'es' ? 'ES <span>/</span> EN' : 'EN <span>/</span> ES';
+    try { localStorage.setItem(langStorageKey, language); } catch (_) {}
+  };
+  applyLanguage(language);
+  if (langButton) langButton.addEventListener('click', () => applyLanguage(language === 'es' ? 'en' : 'es'));
+
+  const year = document.getElementById('year');
+  if (year) year.textContent = String(new Date().getFullYear());
+
+  // Retrato profesional. Se buscan las dos ubicaciones habituales sin modificar el PNG.
+  const portrait = document.querySelector('[data-about-portrait]');
+  if (portrait) {
+    const filename = 'granada joseangelpereira foto fotografo jaen.png';
+    const encoded = encodeURIComponent(filename);
+    const candidates = [`./assets/${encoded}`, `./${encoded}`, `./assets/${encoded.replace(/\.png$/i, '.PNG')}`, `./${encoded.replace(/\.png$/i, '.PNG')}`];
+    let candidateIndex = 0;
+    const tryPortrait = () => {
+      if (candidateIndex >= candidates.length) {
+        portrait.closest('.about-image')?.classList.add('about-image--unavailable');
+        return;
+      }
+      portrait.src = `${candidates[candidateIndex++]}?v=portrait-cinema-2`;
+    };
+    portrait.addEventListener('error', tryPortrait);
+    portrait.addEventListener('load', () => portrait.closest('.about-image')?.classList.remove('about-image--unavailable'));
+    tryPortrait();
+  }
+
+  // Editorial scroll reveals on the home page.
+  const revealItems = document.querySelectorAll('[data-reveal]');
+  if ('IntersectionObserver' in window && revealItems.length) {
+    document.documentElement.classList.add('has-reveal');
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-revealed');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -5% 0px' });
+    revealItems.forEach((item) => revealObserver.observe(item));
+  } else {
+    revealItems.forEach((item) => item.classList.add('is-revealed'));
+  }
+
+  // Full-screen page transition for the journey between the portfolio and El Hueco.
+  document.querySelectorAll('a.cinematic-link[href]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || link.target === '_blank') return;
+      const destination = new URL(link.href, window.location.href);
+      if (destination.origin !== window.location.origin || destination.pathname === window.location.pathname) return;
+      event.preventDefault();
+      const curtain = document.querySelector('.page-curtain');
+      const label = link.dataset.transitionLabel || (destination.pathname.endsWith('el-hueco.html') ? 'EL HUECO' : 'JAP STUDIO');
+      if (curtain) {
+        const span = curtain.querySelector('span');
+        if (span) span.textContent = label;
+      }
+      body.classList.add('is-leaving');
+      window.setTimeout(() => { window.location.href = destination.href; }, 620);
+    });
+  });
 })();
