@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10100f">
+  <meta name="description" content="Dualidad Torácica — proyecto fotográfico de José Ángel Pereira. El cuerpo masculino entre fuerza y fragilidad, en blanco y negro.">
+  <meta property="og:title" content="Dualidad Torácica — JAP Studio">
+  <meta property="og:description" content="Una serie fotográfica sobre fuerza, fragilidad y presencia del cuerpo masculino.">
+  <title>Dualidad Torácica — JAP Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./dualidad-toracica.css?v=1">
+  <script defer src="./dualidad-toracica.js?v=1"></script>
+</head>
+<body class="dt-page">
+  <div class="dt-curtain" aria-hidden="true"><span>DUALIDAD TORÁCICA</span></div>
+  <div class="dt-grain" aria-hidden="true"></div>
+  <header class="dt-header">
+    <a class="dt-wordmark" href="./index.html#proyectos" aria-label="Volver a JAP Studio"><span>JAP</span><i>STUDIO</i></a>
+    <div class="dt-header-right">
+      <span class="dt-header-label">PROYECTO PERSONAL&nbsp; / &nbsp;GRANADA</span>
+      <a class="dt-back" href="./index.html#proyectos"><span>VOLVER A PROYECTOS</span><b>↗</b></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="dt-opening" id="inicio" aria-label="Apertura del proyecto">
+      <div class="dt-opening-image-wrap">
+        <img id="dtCover" class="dt-opening-image" alt="Fotografía de portada de Dualidad Torácica" fetchpriority="high" decoding="async">
+        <div class="dt-opening-shade"></div>
+      </div>
+      <div class="dt-opening-meta"><span>JAP STUDIO — JOSÉ ÁNGEL PEREIRA</span><span>BLANCO Y NEGRO&nbsp; / &nbsp;SERIE FOTOGRÁFICA</span></div>
+      <div class="dt-opening-copy">
+        <p class="dt-eyebrow dt-reveal dt-reveal-1">CUERPO · PRESENCIA · CONTRASTE</p>
+        <h1 class="dt-title dt-reveal dt-reveal-2"><span>DUALIDAD</span><em>TORÁCICA</em></h1>
+        <div class="dt-opening-bottom dt-reveal dt-reveal-3">
+          <p>La fuerza y la fragilidad conviven en el cuerpo. Una aproximación al torso masculino desde la forma, la luz y la tensión entre opuestos.</p>
+          <a class="dt-enter" href="#secuencia" aria-label="Entrar en la secuencia fotográfica"><span>↓</span></a>
+        </div>
+      </div>
+      <div class="dt-opening-index">01 <i>—</i> 24</div>
+      <a class="dt-scroll-cue" href="#secuencia"><span>DESLIZAR PARA EXPLORAR</span><i></i></a>
+    </section>
+
+    <section class="dt-sequence-intro" id="secuencia">
+      <div class="dt-kicker"><span>JAP STUDIO&nbsp; / &nbsp;PROYECTO PERSONAL</span><span>11 — 34</span></div>
+      <div class="dt-sequence-heading">
+        <h2>Fuerza <i>y</i><br>fragilidad.</h2>
+        <p>Una secuencia en blanco y negro que observa el torso como territorio de expresión. Las imágenes mantienen su orden y proporción originales.</p>
+      </div>
+    </section>
+
+    <section class="dt-gallery" aria-label="Secuencia fotográfica de Dualidad Torácica">
+      <div id="dtGallery" class="dt-gallery-grid">
+        <!-- Las 24 imágenes se generan en orden por dualidad-toracica.js. -->
+        <noscript><p>Activa JavaScript para visualizar la secuencia fotográfica de este proyecto.</p></noscript>
+      </div>
+      <p class="dt-load-status" id="dtLoadStatus" aria-live="polite">Preparando secuencia fotográfica…</p>
+    </section>
+
+    <section class="dt-ending">
+      <p class="dt-eyebrow">JAP STUDIO · JOSÉ ÁNGEL PEREIRA</p>
+      <h2>DUALIDAD<br><i>TORÁCICA</i></h2>
+      <div class="dt-ending-bottom">
+        <span>24 FOTOGRAFÍAS&nbsp; / &nbsp;11—34</span>
+        <a href="./index.html#proyectos" class="dt-home-link"><span>VOLVER A PROYECTOS</span><b>↗</b></a>
+      </div>
+    </section>
+  </main>
+
+  <div class="dt-lightbox" id="dtLightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Visor fotográfico">
+    <button class="dt-close" id="dtClose" type="button" aria-label="Cerrar visor">×</button>
+    <button class="dt-nav dt-prev" id="dtPrev" type="button" aria-label="Fotografía anterior">←</button>
+    <figure class="dt-lightbox-figure"><img id="dtLightboxImage" alt=""><figcaption id="dtLightboxCaption">11 / 34</figcaption></figure>
+    <button class="dt-nav dt-next" id="dtNext" type="button" aria-label="Fotografía siguiente">→</button>
+    <p class="dt-lightbox-help">← → PARA NAVEGAR&nbsp; · &nbsp;ESC PARA CERRAR</p>
+  </div>
+</body>
+</html>
