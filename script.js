@@ -82,33 +82,23 @@
     tryPortrait();
   }
 
-  // Dualidad Torácica: cargar la fotografía 33 en la tarjeta de proyectos.
-  // El archivo puede estar en la raíz, en assets/ o en assets/dualidad/.
+  // Dualidad Torácica: ruta directa al archivo confirmado en la raíz del repositorio.
+  // La carga es estática en el HTML; aquí solo activamos el fundido visual al completar.
   const dualidadCover = document.querySelector('[data-dualidad-cover-image]');
   if (dualidadCover) {
-    const coverBase = 'PROYECTO DUALIDAD TORACICA-33 copia 2';
-    const coverFolders = ['', 'assets/', 'assets/dualidad/'];
-    const coverExtensions = ['jpg', 'jpeg', 'png', 'webp', 'avif', 'JPG', 'JPEG', 'PNG', 'WEBP', 'AVIF'];
-    const encodePath = (value) => value.split('/').map((part) => encodeURIComponent(part)).join('/');
-    const coverCandidates = coverFolders.flatMap((folder) => coverExtensions.map((ext) => `./${folder}${encodePath(`${coverBase}.${ext}`)}?v=dualidad-cover-20261208-2`));
-    const coverProbe = new Image();
-    let coverCandidateIndex = 0;
-    const tryDualidadCover = () => {
-      if (coverCandidateIndex >= coverCandidates.length) {
-        dualidadCover.classList.add('cover-image-unavailable');
-        console.warn('JAP Studio: no se localizó la fotografía 33 de Dualidad Torácica. Se mantiene la cubierta tipográfica.');
-        return;
-      }
-      const candidate = coverCandidates[coverCandidateIndex++];
-      coverProbe.onload = () => {
-        dualidadCover.src = candidate;
-        dualidadCover.classList.add('is-loaded');
-        dualidadCover.closest('.cover-dualidad')?.classList.add('has-project-cover');
-      };
-      coverProbe.onerror = tryDualidadCover;
-      coverProbe.src = candidate;
+    const revealDualidadCover = () => {
+      dualidadCover.classList.add('is-loaded');
+      dualidadCover.closest('.cover-dualidad')?.classList.add('has-project-cover');
     };
-    tryDualidadCover();
+    if (dualidadCover.complete && dualidadCover.naturalWidth > 0) {
+      revealDualidadCover();
+    } else {
+      dualidadCover.addEventListener('load', revealDualidadCover, { once: true });
+      dualidadCover.addEventListener('error', () => {
+        dualidadCover.classList.add('cover-image-unavailable');
+        console.error('JAP Studio: no se pudo cargar la portada de Dualidad Torácica desde la ruta confirmada.');
+      }, { once: true });
+    }
   }
 
   // Editorial scroll reveals on the home page.

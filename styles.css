@@ -195,3 +195,46 @@ body.is-entering .page-curtain,body.is-leaving .page-curtain{opacity:1;visibilit
 .project-discover-link{margin-top:22px;}
 .cover-pasatiempo{cursor:default;}
 @media(max-width:700px){.cover-dualidad{min-height:115vw;}.cover-dualidad .project-cover-image{object-position:center 38%;}.project-discover-link{margin-top:16px;}}
+
+
+/* JAP STUDIO · TARJETA DUALIDAD TORÁCICA — fotografía directa y acabado cinematográfico. */
+.cover-dualidad{
+  min-height:clamp(340px,46vw,620px);
+  padding:clamp(22px,2.4vw,34px);
+  background:#10100f;
+  isolation:isolate;
+}
+.cover-dualidad::before{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(90deg,rgba(8,8,8,.60) 0%,rgba(8,8,8,.20) 62%,rgba(8,8,8,.05) 100%),
+             linear-gradient(0deg,rgba(8,8,8,.62) 0%,transparent 62%);
+  pointer-events:none;
+}
+.cover-dualidad::after{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  opacity:.12;mix-blend-mode:soft-light;
+  background-image:repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,255,255,.035) 4px);
+}
+.cover-dualidad .project-cover-image{
+  position:absolute;inset:0;z-index:-2;display:block;width:100%;height:100%;max-width:none;
+  object-fit:cover;object-position:center 42%;
+  opacity:0;filter:grayscale(1) contrast(1.08) brightness(.68);
+  transform:scale(1.035);
+  transition:opacity 1.15s ease,transform 1.8s cubic-bezier(.2,.7,.2,1),filter 1.4s ease;
+  pointer-events:none;
+}
+.cover-dualidad .project-cover-image.is-loaded{opacity:1;animation:dualidadCoverIn 1.55s cubic-bezier(.2,.7,.2,1) both;}
+.cover-dualidad:hover .project-cover-image{transform:scale(1.085);filter:grayscale(1) contrast(1.08) brightness(.82);}
+.cover-dualidad .cover-word,.cover-dualidad .cover-caption{position:relative;z-index:2;}
+.cover-dualidad .cover-word{font-size:clamp(36px,5.2vw,72px);line-height:.84;letter-spacing:-.095em;text-shadow:0 3px 30px rgba(0,0,0,.38);}
+.cover-dualidad .cover-word i{letter-spacing:-.075em;}
+.cover-dualidad .cover-caption{font:8px var(--mono);letter-spacing:.16em;text-shadow:0 2px 15px rgba(0,0,0,.55);}
+.cover-dualidad .cover-number{display:none!important;}
+.cover-dualidad .cover-image-unavailable{opacity:0;}
+@keyframes dualidadCoverIn{from{opacity:0;transform:scale(1.09);filter:grayscale(1) brightness(.48) blur(4px);}to{opacity:1;transform:scale(1.035);filter:grayscale(1) contrast(1.08) brightness(.68) blur(0);}}
+@media(max-width:700px){
+  .cover-dualidad{min-height:112vw;padding:20px;}
+  .cover-dualidad .project-cover-image{object-position:center 38%;}
+  .cover-dualidad .cover-word{font-size:clamp(42px,12vw,76px);}
+}
+@media(prefers-reduced-motion:reduce){.cover-dualidad .project-cover-image,.cover-dualidad .project-cover-image.is-loaded{animation:none;transition:none;transform:none;}}
