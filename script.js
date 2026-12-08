@@ -10,25 +10,30 @@ document.getElementById('langSwitch').addEventListener('click',()=>{lang=lang===
 document.getElementById('year').textContent=new Date().getFullYear();
 
 
-// Retrato de José Ángel Pereira: buscar primero en assets y después en la raíz del sitio.
+// Retrato de José Ángel Pereira: busca el nombre exacto tanto en assets como en la raíz.
 (() => {
   const portrait = document.querySelector('[data-about-portrait]');
   if (!portrait) return;
-  const encodedName = 'granada%20joseangelpereira%20foto%20fotografo%20jaen';
+
+  const fileName = 'granada joseangelpereira foto fotografo jaen.png';
+  const encodedName = encodeURIComponent(fileName);
   const candidates = [
-    `./assets/${encodedName}.png`,
-    `./${encodedName}.png`,
-    `./assets/${encodedName}.PNG`,
-    `./${encodedName}.PNG`
+    `./assets/${encodedName}`,
+    `./${encodedName}`,
+    `./assets/${encodedName.replace(/\.png$/i, '.PNG')}`,
+    `./${encodedName.replace(/\.png$/i, '.PNG')}`
   ];
-  let index = 0;
-  portrait.addEventListener('error', () => {
-    index += 1;
-    if (index < candidates.length) {
-      portrait.src = `${candidates[index]}?v=20261208-about1`;
-    } else {
+
+  let attempt = 0;
+  const tryNext = () => {
+    if (attempt >= candidates.length) {
       portrait.closest('.about-image')?.classList.add('about-image--unavailable');
+      return;
     }
-  });
-  portrait.src = `${candidates[index]}?v=20261208-about1`;
+    const next = candidates[attempt++];
+    portrait.src = `${next}?v=20261208-about2`;
+  };
+
+  portrait.addEventListener('error', tryNext);
+  portrait.src = `${candidates[attempt++]}?v=20261208-about2`;
 })();
