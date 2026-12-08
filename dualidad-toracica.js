@@ -4,8 +4,8 @@
   const START = 11;
   const END = 34;
   const COVER = 33;
-  const VERSION = 'dt-20261208-1';
-  const EXTENSIONS = ['jpg', 'jpeg', 'png', 'webp', 'JPG', 'JPEG', 'PNG', 'WEBP'];
+  const VERSION = 'dt-20261208-2';
+  const EXTENSIONS = ['jpg', 'jpeg', 'png', 'webp', 'avif', 'JPG', 'JPEG', 'PNG', 'WEBP', 'AVIF'];
   const FOLDERS = ['', 'assets/', 'assets/dualidad/'];
   const encodePath = (value) => value.split('/').map((part) => encodeURIComponent(part)).join('/');
   const baseName = (n) => `PROYECTO DUALIDAD TORACICA-${n} copia 2`;

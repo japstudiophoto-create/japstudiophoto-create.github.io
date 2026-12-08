@@ -179,3 +179,19 @@ body.is-entering .page-curtain,body.is-leaving .page-curtain{opacity:1;visibilit
 /* JAP Studio — portada tipográfica de Dualidad Torácica */
 .cover-dualidad .cover-word{font-size:clamp(34px,5.1vw,70px);line-height:.84;letter-spacing:-.095em;overflow-wrap:normal}
 .cover-dualidad .cover-word i{letter-spacing:-.075em}
+
+
+/* DUALIDAD TORÁCICA — portada fotográfica y enlaces directos al proyecto. */
+.cover-dualidad{position:relative;background:#141412;color:var(--paper);isolation:isolate;}
+.cover-dualidad::before{z-index:-1;background:linear-gradient(90deg,rgba(8,8,8,.64) 0%,rgba(8,8,8,.22) 70%,rgba(8,8,8,.12) 100%),linear-gradient(0deg,rgba(8,8,8,.54),transparent 58%);pointer-events:none;}
+.cover-dualidad .project-cover-image{position:absolute;inset:0;z-index:-2;display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center 42%;opacity:0;filter:grayscale(1) brightness(.66);transform:scale(1.015);transition:opacity 1s ease,transform 1.35s cubic-bezier(.2,.7,.2,1),filter 1s ease;pointer-events:none;}
+.cover-dualidad .project-cover-image.is-loaded{opacity:1;}
+.cover-dualidad:hover .project-cover-image{transform:scale(1.055);filter:grayscale(1) brightness(.78);}
+.cover-dualidad .cover-number,.cover-dualidad .cover-word,.cover-dualidad .cover-caption{position:relative;z-index:1;}
+.cover-dualidad .cover-word{font-size:clamp(34px,5.1vw,70px);line-height:.84;letter-spacing:-.095em;overflow-wrap:normal;text-shadow:0 2px 24px rgba(0,0,0,.22);}
+.cover-dualidad .cover-word i{letter-spacing:-.075em;}
+.project-title-link{color:inherit;text-decoration:none;}
+.project-title-link:hover i{font-style:italic;}
+.project-discover-link{margin-top:22px;}
+.cover-pasatiempo{cursor:default;}
+@media(max-width:700px){.cover-dualidad{min-height:115vw;}.cover-dualidad .project-cover-image{object-position:center 38%;}.project-discover-link{margin-top:16px;}}
